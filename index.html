@@ -1,0 +1,1680 @@
+<!DOCTYPE html>
+<html lang="fr" data-palette="capture">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Maquette du workshop, en ligne sur GitHub Pages : pas dans les moteurs de recherche, pour ne pas passer pour le vrai site de l'ONG -->
+<meta name="robots" content="noindex">
+<title>Heshima Initiative · Her dignity. Her strength.</title>
+<meta name="description" content="Heshima veut dire dignité, respect et honneur en swahili. Nous agissons pour la santé menstruelle des filles en République démocratique du Congo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Manrope:wght@400..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.3.30/dist/lenis.css">
+<meta name="theme-color" content="#5F0032">
+<script>
+  /* Les mises en page animées (sections fixées, piliers à l'horizontale) ne s'activent que si
+     l'ordinateur accepte les animations ET si la fenêtre est assez haute. Sinon (zoom fort,
+     téléphone à l'horizontale, réglage « moins d'animations ») tout reste empilé et lisible. */
+  (function () {
+    var root = document.documentElement;
+    var q = matchMedia('(prefers-reduced-motion: no-preference) and (min-height: 521px)');
+    var sync = function () { root.classList.toggle('motion', q.matches && !window.__staticPage); };
+    sync();
+    if (q.addEventListener) q.addEventListener('change', sync);
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) root.classList.add('intro');
+  })();
+</script>
+<style>
+/* ============================================================
+   Couleurs
+   data-palette="capture" : valeurs de la capture Figma (113:95), demandées par Ilian.
+   data-palette="charte"  : valeurs de la page « Charte graphique » du Figma,
+                            identiques à celles du logo et des illustrations.
+   Pour basculer : changer l'attribut data-palette sur <html>.
+   ============================================================ */
+:root,
+[data-palette="capture"]{
+  --tidal:#E8F9A2; --mulberry:#5F0032; --lavender:#EAA2E5; --gallery:#EFEFEF;
+}
+[data-palette="charte"]{
+  --tidal:#E7F698; --mulberry:#680033; --lavender:#F89EE8; --gallery:#EFEFEF;
+}
+:root{
+  --display:"Bricolage Grotesque", "Arial Narrow", sans-serif;
+  --text:"Manrope", system-ui, sans-serif;
+  --ease:cubic-bezier(.16,1,.3,1);           /* la courbe unique : expo-out */
+  --t-quick:.4s; --t-base:.8s; --t-slow:1.2s; /* les trois durées */
+  --pad:clamp(20px, 4.4vw, 64px);
+  --nav-h:88px;
+  --fs-hero:min(calc((100vw - var(--pad) * 2) / 4.52), 31svh);
+  --mul-35:color-mix(in srgb, var(--mulberry) 35%, transparent);
+  --mul-18:color-mix(in srgb, var(--mulberry) 18%, transparent);
+  --lav-35:color-mix(in srgb, var(--lavender) 35%, transparent);
+  --z-base:1; --z-over:2; --z-menu:25; --z-nav:30; --z-loader:35; --z-skip:40;
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--gallery);color:var(--mulberry);font-family:var(--text);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid var(--mulberry);outline-offset:4px;border-radius:4px}
+.on-dark :focus-visible{outline-color:var(--tidal)}
+/* Après un clic ou un toucher, le focus que le script déplace (article d'un maillon, menu, retour sur le maillon,
+   section visée) ne dessine pas d'anneau : Safari l'affichait. L'anneau revient dès que la touche Tab sert. */
+.by-pointer :focus-visible:not(input, textarea, select){outline:none}
+[tabindex="-1"]:focus{outline:none}
+/* Avec animations, le titre prend toute la largeur ; il est réduit si la fenêtre est basse, pour que le texte posé
+   en bas à droite tienne en entier sous « Her strength. » (290px : le menu et le texte, 87svh : les marges) */
+:root.motion{--fs-hero:min(calc((100vw - var(--pad) * 2) / 4.52), calc((87svh - 290px) / 1.72))}
+/* Avant l'ouverture, la bannière attend que l'animation démarre (3 s au plus, si le script ne se lance pas) */
+.intro:not(.is-ready) :is(.hero__motif, .hero__title, .hero__body, .nav){visibility:hidden;animation:heshima-show 0s 3s forwards}
+@keyframes heshima-show{to{visibility:visible}}
+/* ---------- Écran de chargement ----------
+   Heshima apparaît d'abord, lettre par lettre, sur le vert pâle. Puis les lettres bordeaux redescendent, le vert pâle
+   se referme sur le point du i, et le point redescend sur la ligne pour devenir le « e » : il reste « she », en rose
+   sur le bordeaux, qui s'approche. Le fond se lève et emporte « she » ; la bannière s'ouvre dessous.
+   Sans script, l'écran s'efface seul après 3,4 s. Avec « moins d'animations », il n'existe pas. */
+.loader{display:none}
+.intro .loader{position:fixed;inset:0;z-index:var(--z-loader);display:grid;place-items:center;cursor:pointer;animation:loader-out 0s 3.4s forwards}
+@keyframes loader-out{to{visibility:hidden}}
+.loader__bg{position:absolute;inset:0;background:var(--mulberry)}
+.loader__citron{position:absolute;inset:0;background:var(--tidal)}
+.loader__logo{position:relative;display:block;width:min(80vw, 640px);height:auto;overflow:hidden}
+.intro .loader__logo path{opacity:0}
+.sr{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.cond{font-variation-settings:"wdth" 75;text-transform:uppercase}
+
+.skip{position:fixed;left:var(--pad);top:12px;z-index:var(--z-skip);background:var(--mulberry);color:var(--tidal);padding:12px 18px;border-radius:999px;font-weight:700;transform:translateY(-200%);transition:transform var(--t-quick) var(--ease)}
+.skip:focus{transform:none}
+
+/* ---------- Boutons et liens ---------- */
+.btn{position:relative;display:inline-flex;white-space:nowrap;align-items:center;justify-content:center;height:52px;padding:0 26px;border:0;border-radius:999px;font:700 16px/1 var(--text);cursor:pointer;overflow:hidden;isolation:isolate;transition:color var(--t-quick) var(--ease)}
+.btn::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--lavender);transform:translateY(101%);transition:transform var(--t-quick) var(--ease)}
+.btn:hover::before{transform:none}
+.btn--dark{background:var(--mulberry);color:var(--tidal)}
+.btn--dark:hover{color:var(--mulberry)}
+.btn--tidal{background:var(--tidal);color:var(--mulberry)}
+.btn--sm{height:46px;padding:0 22px;font-size:15px}
+.link{display:inline-flex;gap:8px;align-items:center;min-height:44px;font-weight:700;font-size:17px}
+.link span{transition:transform var(--t-quick) var(--ease)}
+.link:hover span{transform:translateX(5px)}
+
+/* ---------- Menu ---------- */
+.nav{position:fixed;top:0;left:0;right:0;z-index:var(--z-nav);height:var(--nav-h);padding:0 var(--pad);display:flex;align-items:center;justify-content:space-between;gap:24px;color:var(--mulberry);transition:transform var(--t-base) var(--ease)}
+.nav.is-hidden{transform:translateY(-110%)}
+.nav.is-hidden:focus-within{transform:none}
+.nav::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--gallery);opacity:0;transition:opacity var(--t-quick) var(--ease)}
+.nav.is-solid::before{opacity:1}
+.nav.is-open::before{opacity:0}
+.nav__logo{display:block;flex:none}
+/* Le logo porte « RDC » sous le nom (charte Figma) : l'image est 1,53 fois plus haute, « Heshima » garde sa taille */
+.nav__logo img{display:block;height:clamp(49px, 4.45vw, 64px);width:auto}
+.nav__links{display:flex;gap:clamp(18px,2.5vw,36px);list-style:none;margin:0;padding:0;font-weight:600;font-size:16px}
+.nav__links a{position:relative;padding:6px 0;white-space:nowrap}
+.nav__links a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform var(--t-quick) var(--ease)}
+.nav__links a:hover::after,.nav__links a.is-active::after{transform:scaleX(1);transform-origin:left}
+.nav__right{display:flex;align-items:center;gap:22px}
+.lang{display:flex;gap:4px;font-weight:700;font-size:14px}
+.lang a{padding:6px 4px;opacity:.72;transition:opacity var(--t-quick) var(--ease)}
+.lang a[aria-current="true"],.lang a:hover{opacity:1}
+/* Menu mobile : un bouton, puis un panneau plein écran */
+.nav__toggle{display:none;align-items:center;gap:12px;height:46px;padding:0 18px 0 20px;border:0;border-radius:999px;background:var(--mulberry);color:var(--tidal);font:700 15px/1 var(--text);cursor:pointer}
+.nav__burger{position:relative;width:18px;height:10px}
+.nav__burger i{position:absolute;left:0;right:0;height:2px;border-radius:2px;background:currentColor;transition:transform var(--t-quick) var(--ease), top var(--t-quick) var(--ease)}
+.nav__burger i:first-child{top:0}
+.nav__burger i:last-child{top:8px}
+.nav.is-open .nav__burger i:first-child{top:4px;transform:rotate(45deg)}
+.nav.is-open .nav__burger i:last-child{top:4px;transform:rotate(-45deg)}
+.menu{position:fixed;inset:0;z-index:var(--z-menu);display:flex;flex-direction:column;justify-content:space-between;gap:32px;padding:calc(var(--nav-h) + 3svh) var(--pad) 28px;background:var(--tidal);color:var(--mulberry);overflow-y:auto;overscroll-behavior:contain}
+.menu[hidden]{display:none}
+.menu__links{list-style:none;margin:0;padding:0}
+.menu__links li{border-bottom:1px solid var(--mul-18)}
+/* Six liens : « Qui sommes-nous » doit tenir sur une ligne jusqu'à 320 px de large, et la liste dans la hauteur d'un écran couché */
+.menu__links a{display:flex;justify-content:space-between;align-items:center;padding:.18em 0 .1em;white-space:nowrap;font:800 clamp(34px, min(11.8vw, 9svh), 88px)/.95 var(--display);font-variation-settings:"wdth" 75;letter-spacing:-.02em;text-transform:uppercase}
+.menu__links a span{font:700 .4em/1 var(--text);transition:transform var(--t-quick) var(--ease)}
+.menu__links a:hover span{transform:translateX(.2em)}
+.menu__foot{display:flex;justify-content:space-between;align-items:center;gap:16px;font-weight:800;font-size:13px;letter-spacing:.12em}
+.menu__foot .lang{letter-spacing:0}
+.menu-open{overflow:hidden}
+
+/* Chaque section passe par-dessus celles qui la précèdent */
+.sec{position:relative;z-index:var(--z-over)}
+
+/* ---------- 1. Bannière ---------- */
+/* Titre en haut à gauche, texte en bas à droite (demande d'Ilian du 11/12), avec ou sans animation. */
+.hero-wrap{position:relative;z-index:var(--z-base)}
+.hero{position:relative;overflow:hidden;background:var(--mulberry)}
+.hero__inner{position:relative;min-height:100svh;overflow:hidden;background:var(--tidal);transform-origin:50% 0;
+  padding:calc(var(--nav-h) + 4svh) var(--pad) 6svh;display:flex;flex-direction:column;justify-content:space-between}
+.hero__title{position:relative;z-index:1;grid-column:1 / -1;margin:0 0 0 -.03em;
+  font:800 var(--fs-hero)/.86 var(--display);font-variation-settings:"wdth" 75;letter-spacing:-.02em;text-transform:uppercase;color:var(--mulberry)}
+/* Chaque ligne cache son mot pour l'entrée (le mot monte d'en dessous). L'interlettrage serré fait dépasser le point final
+   de la boîte du mot : la marge sur les côtés le laisse entier (demande d'Ilian du 11/12 : « le deuxième point est coupé ») */
+.line{display:block;overflow:hidden;padding:.14em .06em .1em;margin:-.14em -.06em -.1em}
+.line>span{display:inline-block;white-space:nowrap}
+.hero__body{align-self:flex-end;position:relative;z-index:1;width:100%;max-width:470px;margin-top:6svh}
+.hero__lead{margin:0 0 28px;font-weight:500;font-size:clamp(17px,1.4vw,20px);line-height:1.5;text-wrap:pretty}
+.hero__ctas{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center}
+.veil{position:absolute;z-index:2;inset:0;background:var(--mulberry);opacity:0;pointer-events:none}
+/* Le motif occupe la bannière sous le menu (le logo garde son fond vert pâle). Il est placé par le point où
+   trois traits se rejoignent (60,6 % / 67,6 % de l'image) : --jx et --jy disent où tombe ce point,
+   --mz la taille de l'image entière, plusieurs fois la hauteur de l'écran. */
+.hero__motif{position:absolute;z-index:0;left:0;right:0;top:var(--nav-h);bottom:0;overflow:hidden;pointer-events:none;clip-path:inset(0% 0% 0% 0%);
+  --mz:max(calc((100svh - var(--nav-h)) * 3.6), 220vw);--jx:88%;--jy:18%}
+.hero__motif svg{position:absolute;display:block;max-width:none;width:var(--mz);height:var(--mz);left:calc(var(--jx) - var(--mz) * .606);top:calc(var(--jy) - var(--mz) * .676);transform-origin:60.6% 67.6%}
+/* Au survol, le bouton se remplit de vert pâle : le lavande se confondrait avec le rose du motif */
+.hero .btn--dark::before{background:var(--tidal)}
+/* Avec animations : la bannière reste fixe pendant 170svh, 70svh pendant lesquels « Her dignity. » glisse
+   jusqu'au bord droit et prend la place vide, puis 100svh pendant lesquels la section suivante glisse par-dessus. */
+.motion .hero-wrap{height:270svh}
+.motion .hero{position:sticky;top:0;height:100svh}
+.motion .hero__inner{position:absolute;inset:0;min-height:0;padding:0;display:block;will-change:transform}
+.motion .hero__title{position:absolute;left:calc(var(--pad) - .03em);top:calc(var(--nav-h) + 4svh);margin:0;will-change:transform}
+.motion .hero__title .line{will-change:transform}
+.motion .hero__body{position:absolute;right:var(--pad);bottom:6svh;width:min(470px, 42vw);max-width:none;margin:0;padding:0}
+/* Grand écran : le point où les traits se rejoignent tombe dans le vide en bas à gauche, sous « Her strength. » */
+@media (min-width: 1100px) and (min-aspect-ratio: 7/5){
+  .motion .hero__motif{--jx:30%;--jy:calc(100svh - var(--nav-h) - 18svh);--mz:calc((100svh - var(--nav-h)) * 3.9)}
+}
+
+/* ---------- 2. Ce que veut dire Heshima ---------- */
+.manifeste{background:var(--gallery)}
+.manifeste__sticky{position:relative;min-height:100svh;padding:calc(var(--nav-h) + 6svh) var(--pad) clamp(32px,7svh,64px);display:flex;flex-direction:column;justify-content:space-between;gap:48px;background:var(--gallery);transform-origin:50% 0;overflow:hidden}
+.manifeste__statement{margin:0;max-width:13.5em;font:700 clamp(40px,6.4vw,96px)/1 var(--display);letter-spacing:-.025em;text-wrap:balance}
+/* « Notre histoire » suit la phrase : il arrive avec elle, au lieu d'attendre en bas de l'écran */
+.manifeste__top{display:flex;flex-direction:column;align-items:flex-start;gap:clamp(22px, 4.5svh, 48px)}
+.manifeste__bottom{display:flex;justify-content:flex-end;align-items:flex-end;gap:32px}
+.def{margin:0;width:min(420px,100%)}
+.def__rule{display:block;height:2px;background:var(--mulberry);transform-origin:left;margin-bottom:22px}
+.def__clip{overflow:hidden}
+.def p{margin:0}
+.def__term{font:800 46px/1.05 var(--display);letter-spacing:-.02em}
+.def__clip--kind{margin:8px 0 14px}
+.def__kind{font-size:15px;font-weight:600;font-style:italic}
+.def__meaning{font-size:20px;font-weight:500;line-height:1.5}
+/* Avec animations : la section se fige, avec 100svh de plus pendant lesquels le constat glisse par-dessus */
+.motion .manifeste{margin-top:-100svh;height:300svh;background:var(--mulberry)}
+.motion .manifeste__sticky{position:sticky;top:0;height:100svh}
+
+/* ---------- 3. Le constat ---------- */
+.constat{background:var(--mulberry);color:var(--lavender)}
+.constat__sticky{position:relative;min-height:100svh;padding:calc(var(--nav-h) + 4svh) var(--pad) clamp(32px,7svh,64px);display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,340px);grid-template-rows:auto 1fr;column-gap:clamp(48px, 7vw, 120px)}
+.constat__title{grid-column:1;margin:0 0 5.5svh;font-weight:700;font-size:17px}
+.stats{grid-column:1;list-style:none;margin:0;padding:0;display:grid;gap:12svh}
+.stat{margin:0}
+.stat__num{display:block;margin-left:-.04em;font:800 min(44svh, 27vw)/.8 var(--display);font-variation-settings:"wdth" 75;letter-spacing:-.02em;color:var(--tidal)}
+.stat__num small{font-size:.45em;color:var(--lavender)}
+.stat__num .stat__den{margin-left:.09em}
+/* la barre de 1/4 penche vers le 4 : un peu d'air de chaque côté pour qu'elle ne le touche pas */
+.sl{margin:0 .14em 0 .02em}
+.prog .sl{margin:0 .07em}
+.stat__say{margin:5.5svh 0 0;max-width:21em;font:600 clamp(26px,3.2vw,46px)/1.02 var(--display);letter-spacing:-.015em;color:var(--gallery);text-wrap:balance}
+.stat__src{margin:3.6svh 0 0;font-size:15px;font-weight:600;color:var(--lavender)}
+.prog{display:none;grid-column:2;grid-row:1 / span 2;align-self:start;position:relative}
+.prog ol{list-style:none;margin:0;padding:0}
+.prog__bar{position:absolute;left:0;right:0;top:-3px;height:3px;background:var(--tidal);transform-origin:left;transform:scaleX(.333)}
+.prog li{display:grid;grid-template-columns:92px 1fr;align-items:center;padding:28px 0;border-top:1px solid var(--lav-35);font-size:16px;font-weight:600;line-height:1.2;color:color-mix(in srgb, var(--lavender) 75%, transparent);transition:color var(--t-quick) var(--ease)}
+.prog li b{font:800 34px/1 var(--display);font-variation-settings:"wdth" 75}
+.prog li.is-on{color:var(--tidal)}
+.motion .constat{height:350svh;margin-top:-100svh}
+.motion .constat__sticky{position:sticky;top:0;height:100svh}
+.motion .stats{display:grid;gap:0}
+.motion .stat{grid-area:1 / 1}
+.motion .prog{display:block}
+
+/* ---------- 3 bis. Qui sommes-nous ----------
+   Texte de la proposition de projet de l'ONG (PDF, page 2 « Qui sommes-nous »), sans rien ajouter ;
+   « les règles » y devient « les cycles menstruels », comme partout sur le site.
+   Les trois obstacles sont écrits en très grand, en bordeaux plein sur le gris (pas de lettres en contour : demande
+   d'Ilian du 11/12). « Les trois peuvent changer. » est à la même taille, inversé : vert pâle sur une bande bordeaux
+   qui entre par le bord droit et sort du cadre, le plein qui prend sa place. */
+/* Un cran au-dessus des piliers, avec un liseré clair d'un pixel : sinon, à la jonction, le fond bordeaux des piliers
+   transparaît sous le rose et dessine un trait sombre quand la limite tombe entre deux pixels. */
+.qui{--big:clamp(44px, 5.8vw, 92px);z-index:3;background:var(--gallery);color:var(--mulberry);box-shadow:0 1px 0 var(--gallery);padding:16svh var(--pad) 18svh;overflow:hidden;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(16px,2vw,32px)}
+.qui__label{grid-column:1/-1;margin:0 0 4svh;font-weight:700;font-size:17px}
+.qui__lead{grid-column:1 / span 9;margin:0;font:600 clamp(28px,2.8vw,40px)/1.12 var(--display);letter-spacing:-.015em;text-wrap:balance}
+.qui__conv{grid-column:1 / span 8;margin:12svh 0 0}
+.qui__intro{display:block;max-width:30em;margin-bottom:3svh;font-size:clamp(18px,1.45vw,21px);line-height:1.5;font-weight:500}
+.qui__vide,.qui__change{font:800 var(--big)/1 var(--display);font-variation-settings:"wdth" 75;letter-spacing:-.02em;text-wrap:balance}
+.qui__vide{display:block;padding:.03em 0;color:var(--mulberry)}
+.qui__work{grid-column:9 / span 4;align-self:end;margin:0;font-size:clamp(17px,1.32vw,19px);line-height:1.55;font-weight:500}
+.qui__plein{position:relative;grid-column:3 / -1;margin:10svh calc(-1 * var(--pad)) 0 0;padding:clamp(22px,3.4svh,40px) var(--pad) clamp(26px,4svh,46px) clamp(24px,3vw,48px)}
+.qui__band{position:absolute;inset:0;border-radius:16px 0 0 16px;background:var(--mulberry);transform-origin:100% 50%}
+.qui__change{position:relative;margin:0 0 -.08em;padding-bottom:.16em;overflow:hidden;color:var(--tidal)}
+.qui__change span{display:block}
+
+/* ---------- 4. Les quatre piliers ---------- */
+.piliers{background:var(--tidal);color:var(--mulberry)}
+/* La barre des piliers : « 4 piliers » et la jauge qui avance, sans contour (un aplat vert pâle) */
+.piliers__bar{display:inline-flex;align-items:center;gap:16px;margin:calc(var(--nav-h) + 4svh) var(--pad) 3svh;padding:10px 18px;border-radius:999px;background:var(--tidal);font-weight:700;font-size:15px}
+.piliers__title{margin:0;font:inherit;white-space:nowrap}
+.piliers__meter{display:none;width:clamp(64px,12vw,180px);height:3px;background:var(--mul-18);position:relative}
+.piliers__meter i{position:absolute;inset:0;background:var(--mulberry);transform-origin:left;transform:scaleX(.25)}
+/* Chaque pilier est une page entière, du fond même de son illustration : rose pour 01 et 02, bordeaux pour 03 et 04.
+   L'illustration se voit en entier : le dessin complet tel qu'il est dans Figma, sans le cadre carré qui le coupait
+   (formes, couleurs et proportions inchangées). Elle est aussi grande que la page le permet sans être coupée,
+   avec une marge tout autour. Le texte se pose sur le dessin (comme la première version des cartes) :
+   01 sur le grand pan bordeaux, 02 à gauche du dessin qu'il touche à peine, 03 dans la bulle, 04 sort du porte-voix.
+   Il est ancré en fractions du dessin, donc il suit le dessin à toutes les tailles. Chaque
+   lettre prend la couleur lisible du ton sur lequel elle est : bordeaux sur le rose, vert pâle sur le bordeaux.
+   (Le texte lu est dans la couleur du fond ; une copie décorative, découpée par la forme même du dessin,
+   donne l'autre couleur là où le texte passe sur l'illustration.)
+   Quinconce : 01 en bas à gauche, 02 en haut à droite, 03 en bas à droite, 04 en haut à gauche.
+   Hiérarchie : le numéro, le nom du pilier en grand, la phrase, puis le texte. */
+.vh{position:absolute !important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.piliers__track{display:flex;flex-direction:column}
+.pilier{--fz:min(1cqw, 1.55cqh);--wmin:280px;--ground:#F89EE8;--ink:var(--mulberry);--ink-on:var(--tidal);--shape:none;--axf:.5;--pos:calc(var(--axf) * 100%) center;
+  /* colonne du texte ; l'illustration occupe le reste, entière, avec sa marge (--m) */
+  --txt:clamp(340px, 38cqw, 660px);--m:clamp(24px, 5cqh, 64px);--mt:calc(var(--m) + 56px);
+  /* boîte du dessin dans la page (entier ; --axf : 0 collé à gauche, .5 centré, 1 collé à droite) */
+  --aw:min(100cqw - 2 * var(--m), (100cqh - var(--mt) - var(--m)) * var(--ar));
+  --ah:calc(var(--aw) / var(--ar));
+  --ax:calc(var(--m) + (100cqw - 2 * var(--m) - var(--aw)) * var(--axf));
+  --ay:calc(var(--mt) + (100cqh - var(--mt) - var(--m) - var(--ah)) / 2);
+  --in:clamp(24px, 3cqw, 56px);--vp:clamp(28px, 6cqh, 72px);
+  container:stage / size;position:relative;flex:none;width:100%;height:max(100svh, 560px);overflow:hidden;background:var(--ground);color:var(--ink)}
+.pilier--pla,.pilier--bri{--ground:#680033;--ink:var(--tidal);--ink-on:var(--mulberry)}
+/* --ar : rapport largeur/hauteur du dessin ; --tx, --ty, --tw : place du texte sur le dessin (fractions) */
+.pilier--fab{--shape:url(assets/pilier-01-fabriquer-entiere.svg);--ar:1.3401;--tx:.62;--ty:.09;--tw:.35;
+  /* le texte est posé sur le grand pan : sa taille suit celle du dessin pour y tenir */
+  --fz:min(1cqw, 1.55cqh, var(--aw) * .0135);--wmin:200px}
+.pilier--ate{--shape:url(assets/pilier-02-ateliers-entiere.svg);--ar:.8886;--axf:.85;--tx:-.05;--ty:.12;--tw:.8}
+.pilier--pla{--shape:url(assets/pilier-03-plaidoyer-entiere.svg);--ar:1.6113;--tx:.11;--ty:.07;--tw:.52}
+.pilier--bri{--shape:url(assets/pilier-04-briser-le-silence-entiere.svg);--ar:.8717;--axf:.12;--tx:1.04;--ty:.16;--tw:.8}
+/* L'illustration et la copie colorée partagent exactement la même boîte (toute la page, moins la marge ;
+   en haut, la place de la barre « 4 piliers ») : le masque tombe pile sur le dessin. */
+.pilier__media,.pilier__echo{position:absolute;inset:0;box-sizing:border-box;padding:var(--mt) var(--m) var(--m)}
+.pilier__illu{display:block;width:100%;height:100%;object-fit:contain;object-position:var(--pos)}
+.pilier__echo{z-index:2;pointer-events:none;color:var(--ink-on);
+  -webkit-mask:var(--shape) var(--pos) / contain no-repeat content-box;mask:var(--shape) var(--pos) / contain no-repeat content-box}
+/* Le texte, posé sur la grande masse du dessin */
+.pilier__text{--tl:calc(var(--ax) + var(--tx) * var(--aw));--w:min(max(var(--wmin), var(--tw) * var(--aw)), 100cqw - var(--pad) - var(--tl));
+  position:absolute;z-index:1;box-sizing:border-box;left:var(--tl);top:calc(var(--ay) + var(--ty) * var(--ah));width:var(--w);padding:0}
+/* 02 : le texte est avant le dessin ; --tx donne alors la place de son bord droit sur le dessin */
+.pilier--ate .pilier__text{--w:min(max(var(--wmin), var(--tw) * var(--aw)), var(--ax) + var(--tx) * var(--aw) - var(--pad));
+  --tl:calc(var(--ax) + var(--tx) * var(--aw) - var(--w))}
+.pilier__head{margin:0;font-size:1em;font-weight:800}
+.pilier__num{display:block;font:800 clamp(13px, var(--fz) * 1.65, 26px)/1 var(--display);font-variation-settings:"wdth" 75;letter-spacing:.02em}
+.pilier__title{display:block;margin-top:.22em;font:800 clamp(32px, min(var(--w) / 4.6, 11cqh), 104px)/.86 var(--display);font-variation-settings:"wdth" 75;letter-spacing:-.01em;text-transform:uppercase;text-wrap:balance}
+.pilier__phrase{margin:clamp(12px, 2.2cqh, 26px) 0 0;max-width:22em;font:700 clamp(16px, var(--fz) * 2, 30px)/1.08 var(--display);letter-spacing:-.015em;text-wrap:balance}
+.pilier__desc{margin:.8em 0 0;max-width:34em;font-size:clamp(14px, var(--fz) * 1.3, 19px);line-height:1.45;font-weight:500;text-wrap:pretty}
+.pilier__sign{margin:clamp(.9em, 2cqh, 1.5em) 0 0;font-weight:800;font-size:12px;letter-spacing:.12em}
+/* Écran en hauteur (téléphone) : le texte en bas puis en haut d'un pilier à l'autre ; l'illustration entière,
+   avec sa marge, centrée dans la place qui reste (pas de grand vide entre elle et le texte).
+   Si la place manque, elle rapetisse (toujours entière) plutôt que de pousser le texte hors de la page. */
+@media (orientation: portrait){
+  .pilier{display:flex;flex-direction:column;--vp:clamp(22px, 6vw, 34px)}
+  .pilier__media{position:relative;inset:auto;width:100%;flex:1 1 0;min-height:0;padding:clamp(12px, 3vh, 28px) var(--pad)}
+  .pilier__illu{object-position:center}
+  /* en hauteur, le texte ne passe jamais sur le dessin : pas besoin de la copie colorée */
+  .pilier__echo{display:none}
+  .pilier--bas .pilier__media{padding-top:84px}
+  .pilier__text,.pilier--droite .pilier__text{position:relative;inset:auto;width:auto;flex:none;padding:var(--vp) var(--pad)}
+  .pilier--haut .pilier__text{order:-1;padding-top:calc(var(--vp) + 60px)}
+  .pilier__title{font-size:clamp(38px, 11.5vw, 64px)}
+  .pilier__phrase{margin-top:14px;font-size:clamp(19px, 5.2vw, 26px)}
+  .pilier__desc{font-size:15px}
+}
+/* 01 et 02 en pleine page (demande d'Ilian du 11/12, maquette « image 1 » du Figma) : le dessin est plus grand que
+   la page. Là où il s'arrête net (bords droits : à gauche, à droite et en bas pour 01 ; à gauche et en bas pour 02),
+   il sort de la page, donc les corps ne paraissent plus coupés. Son contour libre (le haut, et la droite pour 02)
+   reste dans la page, sur le rose. Le texte est tout entier dans un grand pan bordeaux, en vert pâle.
+   Le dessin n'est ni redessiné ni recadré : il est seulement agrandi et placé.
+   --sl, --sr : la partie du dessin (en fractions de sa largeur) qui couvre la largeur de la page ;
+   --sb : la ligne (en fraction de sa hauteur) au-dessous de laquelle le dessin sort par le bas ;
+   --top : la hauteur où commence le dessin, sous la barre « 4 piliers ». */
+.pilier--plein{
+  --aw:max(100cqw / (var(--sr) - var(--sl)), (100cqh - var(--top)) / var(--sb) * var(--ar));
+  --ah:calc(var(--aw) / var(--ar));
+  --ax:calc(-1 * var(--sl) * var(--aw) - (var(--aw) * (var(--sr) - var(--sl)) - 100cqw) * var(--axf));
+  --ay:var(--top);display:block}
+.pilier--fab.pilier--plein{--sl:.04;--sr:.96;--sb:.9;--axf:.5;--top:clamp(76px, 19cqh, 210px);--tx:.555;--ty:.19;--tw:.36}
+/* 02 prend toute la hauteur de la page (demandes d'Ilian du 11/12 : « on ne doit pas voir que le corps est coupé, en haut
+   ni en bas », puis « pas de vide du haut du corps ») : le haut de la page tombe partout sur le dessin, aucun rose au-dessus
+   des épaules. --st : la ligne (en fraction de sa hauteur) au-dessus de laquelle le dessin sort par le haut ; elle passe
+   sous le haut du dessin sur toute la largeur gardée (--sl à --sr : de .3, l'épaule gauche, à .88, avant l'arrondi de droite).
+   On s'approche : la silhouette sort par la gauche, le haut et le bas ; seul son flanc droit reste visible, plus bas. */
+.pilier--ate.pilier--plein{--sl:.3;--sr:.88;--st:.19;--sb:.9;--axf:0;--tx:.477;--ty:.251;--tw:.2255;
+  --aw:max(100cqw / (var(--sr) - var(--sl)), 100cqh / (var(--sb) - var(--st)) * var(--ar));
+  --ay:calc(-1 * var(--st) * var(--ah))}
+.pilier--plein .pilier__media,.pilier--plein .pilier__echo{position:absolute;inset:0;padding:0}
+.pilier--plein .pilier__illu{position:absolute;left:var(--ax);top:var(--ay);width:var(--aw);height:var(--ah);max-width:none;object-fit:fill}
+.pilier--plein .pilier__echo{display:block;-webkit-mask:var(--shape) no-repeat;mask:var(--shape) no-repeat;
+  -webkit-mask-position:var(--ax) var(--ay);mask-position:var(--ax) var(--ay);-webkit-mask-size:var(--aw) var(--ah);mask-size:var(--aw) var(--ah)}
+.pilier--plein .pilier__text{--tl:calc(var(--ax) + var(--tx) * var(--aw));--w:min(var(--tw) * var(--aw), 100cqw - var(--pad) - var(--tl));
+  position:absolute;inset:auto;left:var(--tl);top:calc(var(--ay) + var(--ty) * var(--ah));width:var(--w);padding:0}
+/* Écran en hauteur : on s'approche encore, le grand pan remplit l'écran et le texte s'y pose */
+@media (orientation: portrait){
+  .pilier--fab.pilier--plein{--sl:.535;--sr:.86;--axf:0;--top:96px;--tx:.565;--ty:.13;--tw:.27}
+  .pilier--ate.pilier--plein{--sl:.5;--sr:.85;--st:.07;--tx:.53;--ty:.162;--tw:.27}
+}
+@media (orientation: landscape) and (max-width: 760px){
+  .pilier--fab.pilier--plein{--tx:.57;--ty:.14}
+  /* 02 : la page (560 px de haut) est plus haute que l'écran ; on cadre plus à droite, où le haut du dessin descend moins
+     (sous .13 de .4 à .88), pour laisser au texte la place au-dessus du trait courbe */
+  .pilier--ate.pilier--plein{--sl:.4;--sr:.88;--st:.13;--tx:.45;--ty:.1675;--tw:.3}
+}
+.motion .piliers__sticky{position:sticky;top:0;height:100svh;overflow:hidden;background:var(--mulberry)}
+.motion .piliers__bar{position:absolute;left:var(--pad);top:28px;z-index:3;margin:0}
+.motion .piliers__meter{display:block}
+/* Les quatre pages forment une seule bande, collées bord à bord, sans ombre ni espace entre elles :
+   la bande glisse d'une page à l'autre, toujours d'un nombre entier de pixels (aucun fil à la jointure). */
+.motion .piliers__track{flex-direction:row;width:100%;height:100%;will-change:transform}
+.motion .pilier{height:100%}
+/* ---------- 5. La chaîne du changement ---------- */
+.chaine{background:var(--gallery);color:var(--mulberry)}
+/* Six maillons. Chaque mot est écrit en bordeaux plein sur le gris (pas de lettres en contour : demande d'Ilian du 11/12) ;
+   une bande de couleur entre par le bord gauche et lui donne son fond (le plein). Les bandes s'allongent à chaque maillon : l'escalier va de la santé jusqu'aux lois. */
+.chaine__sticky{position:relative;overflow:hidden;min-height:100svh;padding:calc(var(--nav-h) + 3svh) var(--pad) 4svh;
+  --row:clamp(64px, calc((100svh - var(--nav-h) - 7svh) / 6), 150px);
+  --head:min(520px, calc(44vw - var(--pad) - 48px));
+  /* Les mots grandissent avec la hauteur des bandes, sans que les deux premières (≈ 7,1 fois la taille
+     du mot, numéro et marges compris) atteignent le titre posé en haut à droite */
+  --mot:min(calc(var(--row) * .74), calc((100vw - var(--pad) * 2 - var(--head) - 162px) / 7.5))}
+/* Le titre se pose dans le vide que l'escalier laisse en haut à droite */
+.chaine__head{position:absolute;z-index:2;top:calc(var(--nav-h) + 3svh);right:var(--pad);width:var(--head)}
+.chaine__title{margin:0;font:800 clamp(30px,3vw,46px)/1.02 var(--display);letter-spacing:-.025em;text-wrap:balance}
+.chaine__claim{margin:14px 0 0;font-weight:600;font-size:clamp(16px,1.3vw,19px);line-height:1.45;text-wrap:pretty}
+.maillons{list-style:none;margin:0;padding:0}
+.maillon{position:relative;display:flex;align-items:center;height:var(--row)}
+.maillon__row{display:flex;align-items:center;gap:clamp(12px,1.4vw,22px);white-space:nowrap}
+.maillon__num{font:700 clamp(12px,1vw,15px)/1 var(--text);letter-spacing:.04em}
+.maillon__mot{padding-top:.08em;font:800 var(--mot)/.86 var(--display);font-variation-settings:"wdth" 75;letter-spacing:-.01em;text-transform:uppercase}
+.maillon > .maillon__row .maillon__mot{color:var(--mulberry)}
+.maillon__band{position:absolute;top:0;bottom:0;left:calc(var(--pad) * -1);display:flex;align-items:center;width:max-content;min-width:calc(var(--len) * 100vw);padding:0 48px 0 var(--pad);background:var(--bg);color:var(--fg)}
+.maillon--lav{--bg:var(--lavender);--fg:var(--mulberry)}
+.maillon--tidal{--bg:var(--tidal);--fg:var(--mulberry)}
+.maillon--mul{--bg:var(--mulberry);--fg:var(--tidal)}
+/* Chaque maillon s'ouvre : un bouton transparent couvre toute la rangée, au-dessus du mot et de sa bande
+   (le titre de la section reste au-dessus du bouton) */
+.chaine__head{z-index:4}
+.maillon__btn{position:absolute;z-index:3;top:0;bottom:0;left:calc(var(--pad) * -1);right:calc(var(--pad) * -1);padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.maillon__btn:focus-visible{outline:3px solid var(--mulberry);outline-offset:-6px}
+.maillon__band{pointer-events:none}
+/* Le « + » dit qu'on peut ouvrir le maillon ; il tourne au survol */
+.maillon__plus{position:relative;flex:none;width:max(22px, calc(var(--mot) * .4));height:max(22px, calc(var(--mot) * .4));border:max(2px, calc(var(--mot) * .045)) solid currentColor;border-radius:50%;transition:transform var(--t-quick) var(--ease)}
+.maillon__plus::before,.maillon__plus::after{content:"";position:absolute;left:50%;top:50%;width:46%;height:max(2px, calc(var(--mot) * .045));background:currentColor;transform:translate(-50%, -50%)}
+.maillon__plus::after{transform:translate(-50%, -50%) rotate(90deg)}
+.maillon:hover .maillon__plus,.maillon:has(:focus-visible) .maillon__plus{transform:rotate(90deg)}
+.chaine__hint{display:flex;align-items:center;gap:10px;margin:14px 0 0;font-size:15px;font-weight:600;line-height:1.4}
+.chaine__hint i{position:relative;flex:none;width:22px;height:22px;border:2px solid currentColor;border-radius:50%}
+.chaine__hint i::before,.chaine__hint i::after{content:"";position:absolute;left:50%;top:50%;width:10px;height:2px;background:currentColor;transform:translate(-50%, -50%)}
+.chaine__hint i::after{transform:translate(-50%, -50%) rotate(90deg)}
+
+/* ---------- Articles des maillons ----------
+   Un clic sur un maillon ouvre son article : la bande du maillon s'agrandit depuis sa place jusqu'à prendre tout l'écran
+   (l'espace s'ouvre là où était le mot), les autres maillons s'écartent, puis le texte monte.
+   Chaque article range l'espace autrement : a, le chiffre à gauche ; b, le chiffre à droite ; c, le chiffre au centre. */
+.article{--bg:var(--lavender);--fg:var(--mulberry);position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:var(--bg);color:var(--fg);overflow:auto;overscroll-behavior:contain}
+.article::backdrop{background:transparent}
+.article--tidal{--bg:var(--tidal)}
+.article--mul{--bg:var(--mulberry);--fg:var(--tidal)}
+.article__close{position:fixed;z-index:2;top:20px;right:var(--pad);display:inline-flex;align-items:center;gap:10px;padding:10px 18px;border:2px solid currentColor;border-radius:999px;background:var(--bg);color:var(--fg);font:700 15px/1 var(--text);cursor:pointer}
+.article__close i{position:relative;width:12px;height:12px}
+.article__close i::before,.article__close i::after{content:"";position:absolute;left:50%;top:50%;width:15px;height:2px;background:currentColor;transform:translate(-50%, -50%) rotate(45deg)}
+.article__close i::after{transform:translate(-50%, -50%) rotate(-45deg)}
+.article__close:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.article__inner{box-sizing:border-box;display:grid;gap:clamp(16px, 2.6svh, 32px) clamp(28px, 5vw, 96px);align-content:center;min-height:100%;max-width:1440px;margin:0 auto;padding:calc(var(--nav-h) + 2svh) var(--pad) 7svh}
+.article__num{margin:0;font-weight:700;font-size:15px;letter-spacing:.02em}
+.article__title{margin:0;font:800 clamp(44px, 6.4vw, 96px)/.88 var(--display);font-variation-settings:"wdth" 75;letter-spacing:-.01em;text-transform:uppercase;text-wrap:balance}
+.article__lead{margin:0;max-width:32ch;font:700 clamp(20px, 1.9vw, 30px)/1.18 var(--display);letter-spacing:-.01em;text-wrap:pretty}
+.article__fig{display:grid;gap:12px;align-content:start;margin:0}
+.article__big{font:800 clamp(64px, 10vw, 168px)/.85 var(--display);font-variation-settings:"wdth" 75;letter-spacing:-.02em;white-space:nowrap}
+.article__fig p{margin:0;max-width:30ch;font-weight:600;font-size:clamp(16px, 1.25vw, 19px);line-height:1.4}
+.article__src{font-size:13px;font-weight:600;line-height:1.4}
+.article__body{display:grid;gap:14px;align-content:start;max-width:60ch;font-size:clamp(16px, 1.15vw, 18px);line-height:1.55}
+.article__body p{margin:0}
+.article__body .article__src{margin-top:4px}
+@media (min-width: 861px){
+  .article__num{grid-area:num}
+  .article__title{grid-area:title}
+  .article__lead{grid-area:lead}
+  .article__fig{grid-area:fig}
+  .article__body{grid-area:body}
+  .article--a .article__inner{grid-template-columns:minmax(0, 1fr) minmax(0, 1fr);grid-template-areas:"num num" "title title" "fig lead" "fig body"}
+  .article--b .article__inner{grid-template-columns:minmax(0, 1.1fr) minmax(0, 1fr);grid-template-areas:"num fig" "title fig" "lead fig" "body fig"}
+  .article--b .article__fig{align-self:center;justify-items:end;text-align:right}
+  .article--c .article__inner{grid-template-columns:minmax(0, 1fr) minmax(0, 1fr);grid-template-areas:"num num" "title title" "fig fig" "lead body";justify-items:center;text-align:center}
+  .article--c .article__fig{justify-items:center}
+  .article--c .article__fig p{max-width:44ch}
+  .article--c .article__lead{justify-self:end;text-align:right}
+  .article--c .article__body{justify-self:start;text-align:left}
+}
+/* Écran moyen ou fenêtre basse : pas assez de vide à droite pour le titre, il passe au-dessus de l'escalier */
+@media (min-width: 861px) and (max-width: 1199px), (min-width: 861px) and (max-height: 640px){
+  .chaine__sticky{--row:clamp(56px, calc((100svh - var(--nav-h) - 9svh - 84px) / 6), 150px);
+    --mot:min(calc(var(--row) * .74), calc((100vw - var(--pad) * 2 - 142px) / 8.3))}
+  .chaine__head{position:static;width:auto;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 32px;margin-bottom:2svh}
+  .chaine__claim{margin:0}
+}
+
+/* ---------- 6. Preuves et transparence ---------- */
+/* Avec animations, la section reste fixée par le bas pendant que Kinshasa glisse par-dessus. */
+.cover{position:relative;z-index:var(--z-over)}
+.motion .cover{height:calc(var(--cover-h, 100svh) + 100svh);background:var(--mulberry)}
+.motion .cover > .sec{position:sticky;top:var(--cover-top, 0px)}
+.preuves{background:var(--lavender);color:var(--mulberry);padding:16svh var(--pad) 30svh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,96px)}
+.preuves__head{position:sticky;top:calc(var(--nav-h) + 4svh);align-self:start}
+.preuves__title{margin:0;font:800 clamp(48px,7.2vw,104px)/.95 var(--display);letter-spacing:-.025em;text-wrap:balance}
+.preuves__note{margin:40px 0 0;max-width:22em;font-size:17px;line-height:1.5;font-weight:700}
+.proofs{list-style:none;margin:0;padding:6svh 0 0;display:grid;gap:clamp(72px,24svh,220px)}
+.proof{position:relative}
+.proof__rule{display:block;height:2px;background:var(--mulberry);transform-origin:left}
+/* Avec animations, chaque preuve est d'abord un aplat plein ; il se replie en ligne de mesure et laisse la place au texte */
+.proof__plate{display:none;position:absolute;z-index:1;inset:0;background:var(--mulberry);transform-origin:50% 0;pointer-events:none}
+.motion .proof__plate{display:block}
+.proof h3{margin:20px 0 12px;font:700 clamp(28px,2.65vw,38px)/1.05 var(--display);letter-spacing:-.015em}
+.proof p{margin:0;max-width:32em;font-size:clamp(17px,1.32vw,19px);line-height:1.5;font-weight:500}
+
+/* ---------- 7. Kinshasa ---------- */
+.kinshasa{background:var(--mulberry);color:var(--gallery);min-height:100svh;overflow:hidden;padding:calc(var(--nav-h) + 4svh) var(--pad) clamp(40px,8svh,72px);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;align-content:space-between}
+.motion .kinshasa{margin-top:-100svh}
+.kinshasa__coord{grid-column:1/-1;justify-self:end;margin:0;font-weight:700;font-size:16px;color:var(--tidal)}
+.kinshasa__giant{grid-column:1/-1;margin:1svh 0 4svh -.05em;font:800 clamp(120px, min(25vw, 40svh), 360px)/.82 var(--display);font-variation-settings:"wdth" 75;letter-spacing:-.02em;text-transform:uppercase;color:var(--lavender);white-space:nowrap;will-change:transform}
+.kinshasa__col1{grid-column:1 / span 6}
+.kinshasa__col1 small{display:block;margin-bottom:14px;font-weight:700;font-size:17px;color:var(--tidal)}
+.kinshasa__col1 p{margin:0;font:600 clamp(28px,2.8vw,40px)/1.1 var(--display);letter-spacing:-.015em;text-wrap:balance}
+.kinshasa__col2{grid-column:8 / span 5;margin:0;padding-top:6px;font-size:clamp(17px,1.32vw,19px);line-height:1.55;font-weight:500;color:color-mix(in srgb, var(--gallery) 90%, transparent)}
+.kinshasa__ctas{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center;margin-top:6svh}
+.kinshasa .link{color:var(--lavender)}
+
+/* ---------- 8. La voix des filles ---------- */
+.voix{background:var(--tidal);color:var(--mulberry);padding:16svh var(--pad) 14svh}
+.voix__title{margin:0;font:800 clamp(52px,8.9vw,128px)/.92 var(--display);letter-spacing:-.025em;text-wrap:balance}
+.voix__sub{margin:28px 0 0;max-width:31em;font-size:clamp(18px,1.45vw,21px);line-height:1.5;font-weight:500}
+.slots{list-style:none;margin:10svh 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.slot{position:relative;display:flex;padding:28px;border:2px solid var(--mulberry);border-radius:12px}
+.slot svg{display:none;position:absolute;left:-2px;top:-2px;width:calc(100% + 4px);height:calc(100% + 4px);overflow:visible}
+.slot rect{fill:none;stroke:var(--mulberry);stroke-width:2}
+.slot__q{display:block;margin-top:-.2em;font:800 120px/.8 var(--display);color:var(--lavender)}
+/* Témoignage : la parole d'abord, puis qui parle. Portrait bicolore Mulberry / rose (filtre #duo-heshima, déclaré dans la page) */
+.temoin{margin:0;display:flex;flex-direction:column;width:100%}
+.temoin__q{flex:1;margin:4px 0 28px;font:700 clamp(21px,1.75vw,27px)/1.18 var(--display);letter-spacing:-.01em;text-wrap:pretty}
+.temoin__q p{margin:0}
+.temoin__who{display:flex;align-items:center;gap:14px;font-size:15px;line-height:1.35;font-weight:500}
+.temoin__who strong{display:block;font-size:17px;font-weight:800}
+.temoin__photo{flex:none;width:88px;height:88px;border-radius:50%;overflow:hidden;background:var(--mulberry)}
+.temoin__photo img{display:block;width:100%;height:100%;object-fit:cover;filter:url(#duo-heshima)}
+.voix__note,.logos__note{margin:20px 0 0;font-size:13px;line-height:1.4;font-weight:600;color:color-mix(in srgb, var(--mulberry) 80%, transparent)}
+.motion .slot{border-color:transparent}
+.motion .slot svg{display:block}
+
+/* ---------- 9. Partenaires ---------- */
+.partenaires{background:var(--gallery);color:var(--mulberry);padding:16svh var(--pad) 14svh}
+.partenaires__title{margin:0;max-width:9.5em;font:800 clamp(48px,6.95vw,100px)/.95 var(--display);letter-spacing:-.025em;text-wrap:balance}
+.partenaires__sub{margin:28px 0 0;max-width:28em;font-size:clamp(17px,1.4vw,20px);line-height:1.5;font-weight:500}
+.logos{list-style:none;margin:8svh 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:20px}
+.logos li{height:clamp(110px,17svh,150px)}
+.logos li > *{position:relative;height:100%;display:grid;place-items:center;border:2px solid var(--mul-35);border-radius:12px;font-weight:700;font-size:15px;color:color-mix(in srgb, var(--mulberry) 82%, transparent);overflow:hidden;isolation:isolate;transition:color var(--t-quick) var(--ease), border-color var(--t-quick) var(--ease)}
+/* Chaque case a un fond de la palette ; le logo prend la couleur qui ressort dessus */
+.logos .is-filled{border-color:transparent}
+.logos .on-citron{background:var(--tidal)}
+.logos .on-hibiscus{background:var(--lavender)}
+.logos .on-bordeaux{background:var(--mulberry)}
+.logos .is-filled img{width:86%;height:auto}
+/* Logos de maquette : la forme du logo, en bordeaux plein (masque), pour rester dans la palette */
+.logos .is-logo span{display:block;width:70%;height:62%;background:var(--mulberry);-webkit-mask:var(--logo) center / contain no-repeat;mask:var(--logo) center / contain no-repeat}
+.logos .on-bordeaux span{background:var(--tidal)}
+.logos__note{margin:16px 0 6svh}
+.partenaires__ctas{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center}
+
+/* ---------- 10. Nous rejoindre et pied de page ---------- */
+.rejoindre{background:var(--mulberry);color:var(--lavender);padding-top:10svh}
+.ways{list-style:none;margin:0;padding:0;border-top:1px solid var(--lav-35)}
+.way a{position:relative;display:flex;justify-content:space-between;align-items:center;gap:32px;min-height:clamp(120px,19svh,168px);padding:0 var(--pad);border-bottom:1px solid var(--lav-35);overflow:hidden;isolation:isolate;transition:color var(--t-quick) var(--ease)}
+.way a::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--tidal);transform:scaleX(0);transform-origin:left;transition:transform var(--t-quick) var(--ease)}
+.way a:hover,.way a:focus-visible{color:var(--mulberry)}
+.way a:hover::before,.way a:focus-visible::before{transform:none}
+.way__name{display:flex;align-items:center;gap:.18em;padding-top:.08em;font:800 clamp(64px,10.4vw,150px)/.9 var(--display);font-variation-settings:"wdth" 75;letter-spacing:-.02em;text-transform:uppercase}
+.way__arrow{display:inline-block;font:700 .42em/1 var(--text);transition:transform var(--t-quick) var(--ease)}
+.way a:hover .way__arrow,.way a:focus-visible .way__arrow{transform:translateX(.25em)}
+.way__desc{margin:0;max-width:380px;font-size:18px;line-height:1.5;font-weight:500;color:color-mix(in srgb, var(--lavender) 92%, transparent);transition:color var(--t-quick) var(--ease)}
+.way a:hover .way__desc,.way a:focus-visible .way__desc{color:var(--mulberry)}
+.footer{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:40px;align-items:end;padding:12svh var(--pad) 44px;font-size:15px;line-height:1.6;font-weight:600}
+.news label{display:block;margin-bottom:12px;font-weight:700;color:var(--gallery)}
+.news__row{display:flex;gap:10px}
+.news input{flex:1;min-width:0;height:54px;padding:0 22px;border:2px solid var(--lavender);border-radius:999px;background:transparent;color:var(--gallery);font:600 15px var(--text)}
+.news input::placeholder{color:color-mix(in srgb, var(--lavender) 85%, transparent)}
+.news .btn{height:54px}
+.news__status{min-height:1.6em;margin:10px 0 0;color:var(--tidal)}
+.footer__contact a{display:block;width:fit-content}
+.footer__contact a:hover{color:var(--tidal)}
+.footer__end{justify-self:end;text-align:right}
+.footer__sign{margin:0 0 6px;font-weight:800;font-size:13px;letter-spacing:.12em;color:var(--tidal)}
+.footer p{margin:0}
+
+/* ---------- Menu replié ----------
+   Avec le logo agrandi et le lien « Qui sommes-nous », les cinq liens ne tiennent plus sur une ligne sous 1220 px :
+   on passe au bouton Menu plus tôt. */
+@media (max-width: 1220px){
+  .nav__main,.nav .lang,.nav__right .btn{display:none}
+  .nav__toggle{display:inline-flex}
+  .nav__logo img{height:52px}
+}
+
+/* ---------- Petits écrans ---------- */
+@media (max-width: 860px){
+  /* sous 96 px, la police s'élargit (taille optique) : « Her strength. » fait jusqu'à 4,95 fois la taille du titre */
+  :root,:root.motion{--fs-hero:min(calc((100vw - var(--pad) * 2) / 5), 24svh)}
+  :root{--nav-h:76px}
+  /* le logo grandit avec l'écran sans jamais pousser le bouton Menu hors de la marge */
+  .nav__logo img{height:clamp(34px, calc(23vw - 43px), 52px)}
+  /* Comme sur grand écran : le titre en haut, le texte en bas à droite, le vide entre les deux */
+  .motion .hero__inner{display:flex;flex-direction:column;justify-content:space-between;padding:calc(var(--nav-h) + 4svh) var(--pad) 6svh}
+  .motion .hero__title{position:relative;left:auto;top:auto;margin-left:-.03em}
+  .motion .hero__body{position:relative;right:auto;bottom:auto;width:100%;max-width:min(540px, 88%);margin-top:4svh}
+  .hero__body{max-width:min(540px, 88%)}
+  /* le point où les traits se rejoignent tombe dans le vide entre le titre et le texte */
+  .hero__motif{--jx:40%;--jy:40%;--mz:300svh}
+  .manifeste__bottom{flex-direction:column-reverse;align-items:flex-start}
+
+  .constat__sticky{grid-template-columns:1fr}
+  .stat__num{font-size:min(34svh, 50vw)}
+  .motion .stats{align-self:center}
+  .motion .prog{display:none}
+  .piliers__bar{gap:12px;padding:10px 16px;font-size:14px;max-width:calc(100% - var(--pad) * 2)}
+  .piliers__meter{width:48px}
+  .chaine__sticky{display:flex;flex-direction:column;justify-content:center;padding-top:calc(var(--nav-h) + 2svh);--row:auto;--mot:min(8.4vw, 4.6svh)}
+  .chaine__head{position:static;width:auto;margin-bottom:3svh}
+  .chaine__title{font-size:clamp(28px, 7.4vw, 40px)}
+  .chaine__claim{font-size:16px}
+  /* Sur téléphone, « Autonomie des femmes » remplit déjà la largeur : l'escalier ne peut pas monter,
+     chaque bande prend donc toute la largeur. */
+  .maillon{padding:max(12px, 2svh) 0}
+  .maillon__band{min-width:100vw;padding-right:24px}
+  .preuves{grid-template-columns:1fr}
+  .preuves__head{position:relative;top:auto}
+  .qui{--big:clamp(36px, 10.4vw, 64px);padding:12svh var(--pad) 14svh}
+  .qui__lead,.qui__conv,.qui__work,.qui__plein{grid-column:1/-1}
+  .qui__conv{margin-top:8svh}
+  .qui__work{margin-top:5svh}
+  .qui__plein{margin-top:7svh}
+  .kinshasa__col1,.kinshasa__col2{grid-column:1/-1}
+  .kinshasa__col2{margin-top:24px}
+  .slots{grid-template-columns:1fr;gap:16px}
+  .slot{padding:22px}
+  .slot__q{font-size:88px}
+  .logos{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .logos li:first-child{grid-column:1 / -1}
+  .way a{flex-direction:column;align-items:flex-start;justify-content:center;gap:8px;padding-block:24px}
+  .way__name{font-size:17vw}
+  .footer{grid-template-columns:minmax(0,1fr);align-items:start}
+  .footer__end{justify-self:start;text-align:left}
+}
+
+/* ---------- Moins d'animations : les mises en page restent empilées (voir le script du <head>) ---------- */
+@media (prefers-reduced-motion: reduce){
+  /* « transition: none » et pas une durée minuscule : une transition sur toutes les propriétés empêcherait GSAP de lire les valeurs finales */
+  *,*::before,*::after{transition:none !important;scroll-behavior:auto !important}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+<div class="loader" data-loader aria-hidden="true">
+  <div class="loader__bg" data-loader-bg><div class="loader__citron" data-loader-citron></div></div>
+  <svg class="loader__logo" data-loader-logo viewBox="17.28 7.2 249.86 59.82" width="640" height="153" focusable="false">
+    <defs><clipPath id="loader-mot"><rect x="0" y="0" width="300" height="46.224"/></clipPath></defs>
+    <g clip-path="url(#loader-mot)">
+    <path data-l="H" d="M34.862 25.8363C34.862 26.5426 35.7755 26.5426 35.7755 25.8363V13.4895H53.3575V45.395H35.7755V32.8418C35.7755 32.1354 34.862 32.1354 34.862 32.8418V45.395H17.28V13.4895H34.862V25.8363Z" fill="#680033"/>
+    <path data-l="e" d="M72.718 46.2239C61.0656 46.2239 55.6331 40.4634 55.6331 31.8871C55.6331 23.3108 61.3141 17.5503 73.2151 17.5503C81.3848 17.5503 89.803 20.2435 89.803 27.3296C89.803 31.5549 85.9037 34.4158 80.1421 34.4158C78.1924 34.4158 75.5392 34.0417 73.4217 33.2966C74.7096 34.748 77.0724 35.2867 80.1421 35.2867C85.5325 35.2867 88.8475 33.1321 89.761 30.8098H90.0935C90.0935 40.9633 84.9096 46.2239 72.718 46.2239ZM72.802 32.3032C73.4217 31.4743 73.6315 29.61 73.6315 26.5846C73.6315 23.5592 73.383 23.3527 73.0892 23.3527C72.5922 23.3527 72.3856 24.1397 72.3856 30.1486C72.3856 30.9743 72.5115 31.6807 72.802 32.3032Z" fill="#680033"/>
+    <path data-l="s" d="M107.34 17.5503C117.914 17.5503 122.517 21.7755 121.481 31.2678H121.148C118.828 27.9941 114.596 26.2104 106.304 26.2104C105.887 26.2104 105.639 26.2943 105.639 26.6265C105.639 26.9587 105.887 27.0813 106.304 27.0813C113.973 27.0813 122.02 28.9455 122.02 36.7349C122.02 42.4954 117.085 46.2239 106.552 46.2239C96.0198 46.2239 90.9585 41.831 92.1206 31.3485H92.4111C94.1961 35.8253 99.7512 37.5638 108.127 37.5638C108.544 37.5638 108.75 37.4412 108.75 37.109C108.75 36.8187 108.544 36.6929 108.127 36.6929C100.206 36.6929 92.4111 35.1189 92.4111 27.5361C92.4111 21.8594 96.8074 17.5503 107.34 17.5503Z" fill="#F89EE8"/>
+    <path data-l="h" d="M136.697 29.6487C136.987 29.6487 137.068 29.4422 137.068 29.1939C137.068 20.3692 141.962 17.5503 147.726 17.5503C153.033 17.5503 158.217 19.7467 158.217 28.0747V45.395H141.713V28.9036C141.713 28.5714 141.629 28.365 141.258 28.365C140.887 28.365 140.8 28.5714 140.8 28.9036V45.395H124.299V13.4895H140.8V18.3792C137.152 21.3207 136.239 24.6364 136.239 29.1939C136.239 29.4422 136.364 29.6487 136.697 29.6487Z" fill="#F89EE8"/>
+    <path data-l="i" d="M177.29 45.395H160.786V22.1916H161.115C162.733 24.2623 165.638 25.0493 169.037 25.0493C172.436 25.0493 175.341 24.2623 176.958 22.1916H177.29V45.395Z" fill="#680033"/>
+    <path data-l="m" d="M209.714 29.6487C210.046 29.6487 210.088 29.4423 210.088 29.1939C210.088 20.3692 215.02 17.5503 220.663 17.5503C226.011 17.5503 231.234 19.7467 231.234 28.0747V45.395H214.73V28.9036C214.73 28.5714 214.607 28.365 214.275 28.365C213.942 28.365 213.82 28.5714 213.82 28.9036V45.395H197.316V28.9036C197.316 28.5714 197.232 28.365 196.857 28.365C196.483 28.365 196.402 28.5714 196.402 28.9036V45.395H179.898V18.3792H196.402C192.755 21.3207 191.841 24.6364 191.841 29.1939C191.841 29.4423 191.967 29.6487 192.296 29.6487C192.587 29.6487 192.671 29.4423 192.671 29.1939C192.671 20.3692 197.564 17.5503 203.287 17.5503C206.479 17.5503 209.714 18.2566 211.996 20.2015C209.882 22.8141 209.297 25.7556 209.297 29.1939C209.297 29.4423 209.381 29.6487 209.714 29.6487Z" fill="#680033"/>
+    <path data-l="a" d="M243.09 46.2239C237.864 46.2239 233.509 43.4888 233.509 37.7315C233.509 31.9742 237.283 29.3197 242.925 29.3197C244.833 29.3197 247.402 29.6487 249.516 30.397C248.232 28.9875 245.911 28.4908 242.925 28.4908C238.115 28.4908 235.459 30.355 234.507 31.929H234.216C234.216 22.4819 239.232 17.5503 250.598 17.5503C261.963 17.5503 267.14 23.0205 267.14 31.3485V45.395H250.636C253.912 43.9436 255.075 41.1278 255.075 39.3861C255.075 39.1378 254.91 39.0152 254.7 39.0152C254.371 39.0152 254.329 39.1797 254.287 39.5119C253.58 44.7338 247.069 46.2239 243.09 46.2239ZM250.055 40.4247C250.388 40.4247 250.636 40.1344 250.636 38.8475V33.6288C250.636 32.7999 250.514 32.0935 250.223 31.4742C249.6 32.2193 249.394 33.6288 249.394 36.6542C249.394 39.6796 249.6 40.4247 250.055 40.4247Z" fill="#680033"/>
+    <path data-l="point" d="M168.807 23.2689C162.278 23.2689 159.23 20.0435 159.23 15.2344C159.23 10.4254 162.416 7.2 169.085 7.2C173.665 7.2 178.384 8.70948 178.384 12.6799C178.384 15.0474 175.095 15.9666 171.864 15.9666C170.773 15.9666 169.285 15.7569 168.101 15.3409C168.82 16.1504 171.248 17.1406 172.968 17.1406C175.989 17.1406 177.849 15.9311 178.359 14.6313H178.546C178.546 20.3209 175.641 23.2689 168.807 23.2689ZM168.885 15.228C169.821 15.1925 169.789 14.0088 169.789 12.3122C169.789 10.6157 169.179 10.4512 169.017 10.4512C168.736 10.4512 168.139 10.3512 168.139 13.7217C168.139 14.183 168.159 15.1925 168.885 15.228Z" fill="#F89EE8"/>
+    </g>
+    <path data-l="rdc" d="M129.33 66.8799V60.3999H132.007C132.07 60.3999 132.151 60.4029 132.25 60.4089C132.349 60.4119 132.441 60.4209 132.525 60.4359C132.9 60.4929 133.209 60.6174 133.452 60.8094C133.698 61.0014 133.879 61.2444 133.996 61.5384C134.116 61.8294 134.176 62.1534 134.176 62.5104C134.176 63.0384 134.043 63.4929 133.776 63.8739C133.509 64.2519 133.099 64.4859 132.547 64.5759L132.084 64.6164H130.414V66.8799H129.33ZM133.051 66.8799L131.773 64.2429L132.876 63.9999L134.28 66.8799H133.051ZM130.414 63.6039H131.962C132.022 63.6039 132.09 63.6009 132.165 63.5949C132.24 63.5889 132.309 63.5769 132.372 63.5589C132.552 63.5139 132.693 63.4344 132.795 63.3204C132.9 63.2064 132.973 63.0774 133.015 62.9334C133.06 62.7894 133.083 62.6484 133.083 62.5104C133.083 62.3724 133.06 62.2314 133.015 62.0874C132.973 61.9404 132.9 61.8099 132.795 61.6959C132.693 61.5819 132.552 61.5024 132.372 61.4574C132.309 61.4394 132.24 61.4289 132.165 61.4259C132.09 61.4199 132.022 61.4169 131.962 61.4169H130.414V63.6039ZM138.871 66.8799V60.3999H140.937C140.991 60.3999 141.097 60.4014 141.256 60.4044C141.418 60.4074 141.574 60.4179 141.724 60.4359C142.237 60.5019 142.671 60.6849 143.025 60.9849C143.382 61.2819 143.652 61.6614 143.835 62.1234C144.018 62.5854 144.109 63.0909 144.109 63.6399C144.109 64.1889 144.018 64.6944 143.835 65.1564C143.652 65.6184 143.382 65.9994 143.025 66.2994C142.671 66.5964 142.237 66.7779 141.724 66.8439C141.577 66.8619 141.423 66.8724 141.261 66.8754C141.099 66.8784 140.991 66.8799 140.937 66.8799H138.871ZM139.974 65.8584H140.937C141.027 65.8584 141.141 65.8554 141.279 65.8494C141.42 65.8434 141.544 65.8299 141.652 65.8089C141.958 65.7519 142.207 65.6154 142.399 65.3994C142.591 65.1834 142.732 64.9209 142.822 64.6119C142.915 64.3029 142.962 63.9789 142.962 63.6399C142.962 63.2889 142.915 62.9589 142.822 62.6499C142.729 62.3409 142.585 62.0814 142.39 61.8714C142.198 61.6614 141.952 61.5279 141.652 61.4709C141.544 61.4469 141.42 61.4334 141.279 61.4304C141.141 61.4244 141.027 61.4214 140.937 61.4214H139.974V65.8584ZM151.514 67.0149C150.866 67.0149 150.311 66.8739 149.849 66.5919C149.387 66.3069 149.031 65.9109 148.782 65.4039C148.536 64.8969 148.413 64.3089 148.413 63.6399C148.413 62.9709 148.536 62.3829 148.782 61.8759C149.031 61.3689 149.387 60.9744 149.849 60.6924C150.311 60.4074 150.866 60.2649 151.514 60.2649C152.261 60.2649 152.883 60.4524 153.381 60.8274C153.879 61.1994 154.229 61.7019 154.43 62.3349L153.336 62.6364C153.21 62.2134 152.996 61.8834 152.693 61.6464C152.39 61.4064 151.997 61.2864 151.514 61.2864C151.079 61.2864 150.716 61.3839 150.425 61.5789C150.137 61.7739 149.919 62.0484 149.772 62.4024C149.628 62.7534 149.555 63.1659 149.552 63.6399C149.552 64.1139 149.624 64.5279 149.768 64.8819C149.915 65.2329 150.134 65.5059 150.425 65.7009C150.716 65.8959 151.079 65.9934 151.514 65.9934C151.997 65.9934 152.39 65.8734 152.693 65.6334C152.996 65.3934 153.21 65.0634 153.336 64.6434L154.43 64.9449C154.229 65.5779 153.879 66.0819 153.381 66.4569C152.883 66.8289 152.261 67.0149 151.514 67.0149Z" fill="#680033"/>
+  </svg>
+</div>
+
+<header class="nav" data-nav>
+  <a class="nav__logo" href="#" aria-label="Heshima Initiative, accueil"><img src="assets/logo-heshima-rdc-bordeaux.svg" alt="Heshima RDC" width="250" height="60"></a>
+  <nav class="nav__main" aria-label="Navigation principale">
+    <ul class="nav__links">
+      <li><a href="#qui-sommes-nous">Qui sommes-nous</a></li>
+      <li><a href="#actions">Nos actions</a></li>
+      <li><a href="#preuves">Preuves</a></li>
+      <li><a href="#kinshasa">Kinshasa</a></li>
+      <li><a href="#partenaires">Partenaires</a></li>
+    </ul>
+  </nav>
+  <div class="nav__right">
+    <div class="lang" role="group" aria-label="Langue"><a href="#" aria-current="true">FR</a><a href="#" lang="en" aria-disabled="true">EN</a><a href="#" lang="de" aria-disabled="true">DE</a></div>
+    <a class="btn btn--dark btn--sm" href="#rejoindre">Nous rejoindre</a>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="menu" data-menu-toggle><span data-menu-label>Menu</span><span class="nav__burger" aria-hidden="true"><i></i><i></i></span></button>
+  </div>
+</header>
+
+<div class="menu" id="menu" data-menu data-lenis-prevent hidden>
+  <nav aria-label="Navigation mobile">
+    <ul class="menu__links">
+      <li><a href="#qui-sommes-nous">Qui sommes-nous <span aria-hidden="true">→</span></a></li>
+      <li><a href="#actions">Nos actions <span aria-hidden="true">→</span></a></li>
+      <li><a href="#preuves">Preuves <span aria-hidden="true">→</span></a></li>
+      <li><a href="#kinshasa">Kinshasa <span aria-hidden="true">→</span></a></li>
+      <li><a href="#partenaires">Partenaires <span aria-hidden="true">→</span></a></li>
+      <li><a href="#rejoindre">Nous rejoindre <span aria-hidden="true">→</span></a></li>
+    </ul>
+  </nav>
+  <div class="menu__foot">
+    <div class="lang" role="group" aria-label="Langue"><a href="#" aria-current="true">FR</a><a href="#" lang="en" aria-disabled="true">EN</a><a href="#" lang="de" aria-disabled="true">DE</a></div>
+    <span>MADE HERE, FOR HER</span>
+  </div>
+</div>
+
+<main id="contenu" tabindex="-1">
+
+  <!-- 1. Bannière -->
+  <div class="hero-wrap" data-hero-wrap>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero__inner" data-hero-inner>
+        <!-- Comme sur la bannière LinkedIn : l'illustration 2 d'Ilian, formes roses intactes, vue de très près.
+             On ne voit plus le corps, seulement ses traits, et le vert pâle de la bannière passe dans les interstices. -->
+        <div class="hero__motif" data-hero-motif aria-hidden="true"><svg viewBox="0 0 800 800" focusable="false"><path d="M17.221 320.211C58.4672 365.403 86.8076 422.28 97.904 482.471C97.904 482.536 97.9258 482.58 97.9476 482.624L102.983 494.701C134.114 581.728 139.717 675.709 144.47 768.273C144.775 774.094 139.957 778.847 134.136 778.563C82.1642 776.013 29.9088 778.934 -21.4528 787.262C-27.4915 788.243 -32.9634 783.577 -33.0506 777.451L-37.9993 342.753C-38.0429 339.461 -36.0591 336.474 -33.007 335.253L8.69703 318.336C11.6619 317.137 15.0627 317.878 17.221 320.233V320.211Z" fill="#F89EE8"/><path d="M23.4991 304.82C85.2813 259.868 151.184 218.382 218.089 181.365C224.062 178.051 231.322 182.193 231.801 188.995C233.589 215.003 243.05 244.564 253.079 266.582C301.824 373.644 379.826 467.189 476.292 534.487C481.197 537.909 481.59 545.038 477.099 549.006C410.76 607.387 356.194 681.334 316.714 760.36C315.122 763.565 311.83 765.57 308.255 765.483C258.79 764.546 207.865 766.202 159.184 775.097C153.691 776.1 148.568 772.023 148.262 766.442C142.202 658.247 146.802 577.433 107.627 491.998C102.024 479.768 104.596 465.031 100.062 452.365C91.1892 427.556 76.4086 403.663 67.5358 378.854C62.5218 364.88 50.7278 354.045 42.9887 341.357C35.8381 329.629 29.5378 325.269 22.8233 319.23C18.4415 315.284 18.7685 308.286 23.5427 304.798L23.4991 304.82Z" fill="#F89EE8"/><path d="M837.305 631.411C834.057 523.412 833.447 416.612 832.575 308.395C832.553 305.321 831.049 302.444 828.542 300.656C727.018 228.628 616.904 153.482 492.773 148.032C409.43 144.369 322.948 142.538 244.75 171.053C240.521 172.601 237.883 176.808 238.472 181.277C240.608 197.628 240.347 220.496 245.383 233.729C259.924 271.989 281.549 317.159 304.919 350.753C315.645 366.166 329.358 389.078 341.74 403.205C387.782 455.656 433.454 500.129 492.62 537.146C524.95 557.377 558.065 574.359 594.973 584.039C620.894 590.84 647.054 596.705 673.214 602.569C727.018 614.625 772.885 628.686 825.577 641.025C831.703 642.464 837.502 637.689 837.327 631.411H837.305Z" fill="#F89EE8"/><path d="M836.956 775.38C837.131 735.965 838.286 695.7 838.439 656.329C838.461 650.988 834.755 646.366 829.544 645.189C746.136 626.179 670.925 608.346 587.408 587.156C556.168 579.221 529.048 561.628 495.498 546.586C491.661 544.863 487.214 545.321 483.856 547.85C446.447 576.212 406.007 626.68 373.895 673.834C361.644 691.841 351.594 706.84 339.342 724.825C333.587 733.262 326.065 745.23 321.095 756.283C318.414 762.256 321.357 769.233 327.439 771.587C367.704 787.218 413.921 790.008 456.977 791.534C535.153 794.281 613.329 797.028 691.505 799.797C740.534 801.519 779.229 791.883 826.754 786.695C832.531 786.062 836.891 781.223 836.935 775.424L836.956 775.38Z" fill="#F89EE8"/></svg></div>
+        <h1 class="hero__title" id="hero-title" data-hero-title lang="en">
+          <span class="line"><span>Her dignity.</span></span>
+          <span class="line"><span>Her strength.</span></span>
+        </h1>
+        <div class="hero__body" data-hero-body>
+          <p class="hero__lead">Heshima veut dire dignité, respect et honneur en swahili. Nous agissons pour la santé menstruelle des filles en République démocratique du Congo.</p>
+          <div class="hero__ctas">
+            <a class="btn btn--dark" href="#actions">Découvrir nos actions</a>
+            <a class="link" href="#partenaires">Devenir partenaire <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+        <div class="veil" data-hero-veil></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- 2. Ce que veut dire Heshima -->
+  <section class="sec manifeste" data-manifeste aria-labelledby="manifeste-title">
+    <div class="manifeste__sticky" data-man-inner>
+      <div class="manifeste__top">
+        <h2 class="manifeste__statement" id="manifeste-title" data-words>Les cycles menstruels concernent la santé, la dignité et l’éducation. Pas les tabous.</h2>
+        <a class="link" href="#kinshasa">Notre histoire <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="manifeste__bottom">
+        <div class="def" data-def>
+          <span class="def__rule" data-def-rule></span>
+          <div class="def__clip"><p class="def__term" lang="sw" data-def-item>heshima</p></div>
+          <div class="def__clip def__clip--kind"><p class="def__kind" data-def-item>nom, swahili</p></div>
+          <div class="def__clip"><p class="def__meaning" data-def-item>1. dignité · 2. respect · 3. honneur</p></div>
+        </div>
+      </div>
+      <div class="veil" data-man-veil></div>
+    </div>
+  </section>
+
+  <!-- 3. Le constat -->
+  <section class="sec constat on-dark" data-constat aria-labelledby="constat-title">
+    <div class="constat__sticky">
+      <h2 class="constat__title" id="constat-title">Le constat en RDC</h2>
+      <ol class="stats">
+        <li class="stat" data-stat>
+          <span class="stat__num">1<small class="stat__den"><span class="sl">/</span>4</small></span>
+          <p class="stat__say">des filles manquent au moins un jour d’école par mois à cause de leurs cycles menstruels.</p>
+          <p class="stat__src">Source : CRS, Mbandaka, 2016</p>
+        </li>
+        <li class="stat" data-stat>
+          <span class="stat__num"><span data-count="72">72</span><small>&#8239;%</small></span>
+          <p class="stat__say">des écolières de Kinshasa n’ont jamais parlé d’hygiène menstruelle avec un enseignant.</p>
+          <p class="stat__src">Source : UNICEF et CRS, 2018</p>
+        </li>
+        <li class="stat" data-stat>
+          <span class="stat__num">0</span>
+          <p class="stat__say">politique nationale dédiée à la santé menstruelle, à notre connaissance.</p>
+          <p class="stat__src">Source : revue des politiques par Heshima, 2025</p>
+        </li>
+      </ol>
+      <div class="prog" aria-hidden="true" data-prog>
+        <span class="prog__bar" data-prog-bar></span>
+        <ol>
+          <li class="is-on"><b>1<span class="sl">/</span>4</b>manquent l’école chaque mois</li>
+          <li><b>72&#8239;%</b>n’en ont jamais parlé avec un enseignant</li>
+          <li><b>0</b>politique nationale sur les cycles menstruels</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 bis. Qui sommes-nous : proposition de projet de l'ONG (PDF), page 2, « Qui sommes-nous » -->
+  <section class="sec qui" id="qui-sommes-nous" data-qui aria-labelledby="qui-title">
+    <h2 class="qui__label" id="qui-title">Qui sommes-nous</h2>
+    <p class="qui__lead" data-qui-lead>Heshima Initiative est une organisation émergente dédiée à la santé menstruelle, à la dignité et aux opportunités des filles et des femmes, avec un accent sur la République démocratique du Congo.</p>
+    <p class="qui__conv" data-qui-conv>
+      <span class="qui__intro" data-qui-in>Nous partons d’une conviction simple&#8239;: les cycles menstruels font partie de la vie, et ce qui en fait une épreuve, c’est</span>
+      <span class="qui__vide" data-qui-vide>la pauvreté,</span>
+      <span class="qui__vide" data-qui-vide>le silence</span>
+      <span class="qui__vide" data-qui-vide>et l’absence de politique publique.</span>
+    </p>
+    <p class="qui__work" data-qui-in>Notre travail associe solutions concrètes, éducation, mobilisation communautaire, développement local, recherche et plaidoyer.</p>
+    <div class="qui__plein" data-qui-plein>
+      <span class="qui__band" data-qui-band aria-hidden="true"></span>
+      <p class="qui__change"><span data-qui-change>Les trois peuvent changer.</span></p>
+    </div>
+  </section>
+
+  <!-- 4. Les quatre piliers -->
+  <section class="sec piliers" id="actions" data-piliers aria-labelledby="piliers-title">
+    <div class="piliers__sticky">
+      <div class="piliers__bar">
+        <h2 class="piliers__title" id="piliers-title"><span class="vh">Nos actions : </span>4 piliers</h2>
+        <span class="piliers__meter" aria-hidden="true"><i data-piliers-meter></i></span>
+      </div>
+      <div class="piliers__track" data-track>
+        <article class="pilier pilier--fab pilier--plein pilier--bas pilier--gauche" aria-labelledby="pilier-fab">
+          <div class="pilier__media"><img class="pilier__illu" src="assets/pilier-01-fabriquer-entiere.svg" alt="" width="242" height="181"></div>
+          <div class="pilier__text">
+            <h3 class="pilier__head" id="pilier-fab"><span class="pilier__num">01</span> <span class="pilier__title">Fabriquer</span></h3>
+            <p class="pilier__phrase">Un accès aujourd’hui. Des solutions locales pour demain.</p>
+            <p class="pilier__desc">Accès aux produits, production locale, compétences locales et participation économique des femmes.</p>
+            <p class="pilier__sign">MADE HERE, FOR HER</p>
+          </div>
+          <div class="pilier__echo" aria-hidden="true">
+            <div class="pilier__text">
+              <p class="pilier__head"><span class="pilier__num">01</span> <span class="pilier__title">Fabriquer</span></p>
+              <p class="pilier__phrase">Un accès aujourd’hui. Des solutions locales pour demain.</p>
+              <p class="pilier__desc">Accès aux produits, production locale, compétences locales et participation économique des femmes.</p>
+              <p class="pilier__sign">MADE HERE, FOR HER</p>
+            </div>
+          </div>
+        </article>
+        <article class="pilier pilier--ate pilier--plein pilier--haut pilier--droite" aria-labelledby="pilier-ate">
+          <div class="pilier__media"><img class="pilier__illu" src="assets/pilier-02-ateliers-entiere.svg" alt="" width="297" height="334"></div>
+          <div class="pilier__text">
+            <h3 class="pilier__head" id="pilier-ate"><span class="pilier__num">02</span> <span class="pilier__title">Ateliers</span></h3>
+            <p class="pilier__phrase">Comprendre les cycles menstruels ne devrait jamais être un privilège.</p>
+            <p class="pilier__desc">Savoirs sur les cycles menstruels, sensibilisation, fin des tabous&nbsp;: des espaces pour apprendre et en parler sans honte.</p>
+          </div>
+          <div class="pilier__echo" aria-hidden="true">
+            <div class="pilier__text">
+              <p class="pilier__head"><span class="pilier__num">02</span> <span class="pilier__title">Ateliers</span></p>
+              <p class="pilier__phrase">Comprendre les cycles menstruels ne devrait jamais être un privilège.</p>
+              <p class="pilier__desc">Savoirs sur les cycles menstruels, sensibilisation, fin des tabous&nbsp;: des espaces pour apprendre et en parler sans honte.</p>
+            </div>
+          </div>
+        </article>
+        <article class="pilier pilier--pla pilier--bas pilier--droite" aria-labelledby="pilier-pla">
+          <div class="pilier__media"><img class="pilier__illu" src="assets/pilier-03-plaidoyer-entiere.svg" alt="" width="1234" height="766"></div>
+          <div class="pilier__text">
+            <h3 class="pilier__head" id="pilier-pla"><span class="pilier__num">03</span> <span class="pilier__title">Plaider</span></h3>
+            <p class="pilier__phrase">Du terrain au bureau des politiques.</p>
+            <p class="pilier__desc">Recherche, documentation des réalités, valorisation des voix, et contribution au changement institutionnel et politique.</p>
+          </div>
+          <div class="pilier__echo" aria-hidden="true">
+            <div class="pilier__text">
+              <p class="pilier__head"><span class="pilier__num">03</span> <span class="pilier__title">Plaider</span></p>
+              <p class="pilier__phrase">Du terrain au bureau des politiques.</p>
+              <p class="pilier__desc">Recherche, documentation des réalités, valorisation des voix, et contribution au changement institutionnel et politique.</p>
+            </div>
+          </div>
+        </article>
+        <article class="pilier pilier--bri pilier--haut pilier--gauche" aria-labelledby="pilier-bri">
+          <div class="pilier__media"><img class="pilier__illu" src="assets/pilier-04-briser-le-silence-entiere.svg" alt="" width="1342" height="1539"></div>
+          <div class="pilier__text">
+            <h3 class="pilier__head" id="pilier-bri"><span class="pilier__num">04</span> <span class="pilier__title">Briser le silence</span></h3>
+            <p class="pilier__phrase">Nous disons ce qui est resté tu.</p>
+            <p class="pilier__desc">Des ateliers pour les adultes comme pour les filles&nbsp;: parler ouvertement des cycles menstruels, avec les filles et les garçons, à l’école et en famille.</p>
+          </div>
+          <div class="pilier__echo" aria-hidden="true">
+            <div class="pilier__text">
+              <p class="pilier__head"><span class="pilier__num">04</span> <span class="pilier__title">Briser le silence</span></p>
+              <p class="pilier__phrase">Nous disons ce qui est resté tu.</p>
+              <p class="pilier__desc">Des ateliers pour les adultes comme pour les filles&nbsp;: parler ouvertement des cycles menstruels, avec les filles et les garçons, à l’école et en famille.</p>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. La chaîne du changement : six maillons, chacun reçoit sa bande de couleur (le plein) -->
+  <section class="sec chaine" data-chaine aria-labelledby="chaine-title">
+    <div class="chaine__sticky">
+      <div class="chaine__head">
+        <h2 class="chaine__title" id="chaine-title">Une chaîne, de la santé jusqu’aux lois.</h2>
+        <p class="chaine__claim">Transformer les expériences en preuves. Transformer les preuves en changement.</p>
+        <p class="chaine__hint"><i aria-hidden="true"></i>Ouvrez un maillon pour lire ce qu’il recouvre.</p>
+      </div>
+      <ol class="maillons">
+        <li class="maillon maillon--lav" style="--len:.48">
+          <span class="maillon__row" aria-hidden="true"><b class="maillon__num">01</b><span class="maillon__mot">Santé menstruelle</span><span class="maillon__plus"></span></span><span class="maillon__band" aria-hidden="true" data-band><span class="maillon__row"><b class="maillon__num">01</b><span class="maillon__mot">Santé menstruelle</span><span class="maillon__plus"></span></span></span>
+          <button class="maillon__btn" type="button" aria-haspopup="dialog" aria-controls="maillon-01" data-open="maillon-01"><span class="vh">01. Santé menstruelle : lire l’article</span></button>
+        </li>
+        <li class="maillon maillon--tidal" style="--len:.56">
+          <span class="maillon__row" aria-hidden="true"><b class="maillon__num">02</b><span class="maillon__mot">Éducation des filles</span><span class="maillon__plus"></span></span><span class="maillon__band" aria-hidden="true" data-band><span class="maillon__row"><b class="maillon__num">02</b><span class="maillon__mot">Éducation des filles</span><span class="maillon__plus"></span></span></span>
+          <button class="maillon__btn" type="button" aria-haspopup="dialog" aria-controls="maillon-02" data-open="maillon-02"><span class="vh">02. Éducation des filles : lire l’article</span></button>
+        </li>
+        <li class="maillon maillon--mul" style="--len:.64">
+          <span class="maillon__row" aria-hidden="true"><b class="maillon__num">03</b><span class="maillon__mot">Autonomie des femmes</span><span class="maillon__plus"></span></span><span class="maillon__band" aria-hidden="true" data-band><span class="maillon__row"><b class="maillon__num">03</b><span class="maillon__mot">Autonomie des femmes</span><span class="maillon__plus"></span></span></span>
+          <button class="maillon__btn" type="button" aria-haspopup="dialog" aria-controls="maillon-03" data-open="maillon-03"><span class="vh">03. Autonomie des femmes : lire l’article</span></button>
+        </li>
+        <li class="maillon maillon--lav" style="--len:.74">
+          <span class="maillon__row" aria-hidden="true"><b class="maillon__num">04</b><span class="maillon__mot">Production locale</span><span class="maillon__plus"></span></span><span class="maillon__band" aria-hidden="true" data-band><span class="maillon__row"><b class="maillon__num">04</b><span class="maillon__mot">Production locale</span><span class="maillon__plus"></span></span></span>
+          <button class="maillon__btn" type="button" aria-haspopup="dialog" aria-controls="maillon-04" data-open="maillon-04"><span class="vh">04. Production locale : lire l’article</span></button>
+        </li>
+        <li class="maillon maillon--tidal" style="--len:.86">
+          <span class="maillon__row" aria-hidden="true"><b class="maillon__num">05</b><span class="maillon__mot">Recherche et données</span><span class="maillon__plus"></span></span><span class="maillon__band" aria-hidden="true" data-band><span class="maillon__row"><b class="maillon__num">05</b><span class="maillon__mot">Recherche et données</span><span class="maillon__plus"></span></span></span>
+          <button class="maillon__btn" type="button" aria-haspopup="dialog" aria-controls="maillon-05" data-open="maillon-05"><span class="vh">05. Recherche et données : lire l’article</span></button>
+        </li>
+        <li class="maillon maillon--mul" style="--len:1">
+          <span class="maillon__row" aria-hidden="true"><b class="maillon__num">06</b><span class="maillon__mot">Politiques publiques</span><span class="maillon__plus"></span></span><span class="maillon__band" aria-hidden="true" data-band><span class="maillon__row"><b class="maillon__num">06</b><span class="maillon__mot">Politiques publiques</span><span class="maillon__plus"></span></span></span>
+          <button class="maillon__btn" type="button" aria-haspopup="dialog" aria-controls="maillon-06" data-open="maillon-06"><span class="vh">06. Politiques publiques : lire l’article</span></button>
+        </li>
+      </ol>
+    </div>
+    <dialog class="article article--lav article--a" id="maillon-01" aria-labelledby="maillon-01-t" data-lenis-prevent>
+      <div class="article__inner">
+        <button class="article__close" type="button" data-close>Fermer <i aria-hidden="true"></i></button>
+        <p class="article__num">Maillon 01 sur 06 · Les trois peuvent changer</p>
+        <h2 class="article__title" id="maillon-01-t">Santé menstruelle</h2>
+        <p class="article__lead">Les cycles menstruels font partie de la vie, et ce qui en fait une épreuve, c’est la pauvreté, le silence et l’absence de politique publique.</p>
+        <div class="article__fig">
+          <strong class="article__big">41 %</strong>
+          <p>des femmes à Kinshasa déclarent disposer de tout ce dont elles ont besoin pour gérer leurs cycles menstruels.</p>
+          <span class="article__src">Source : PMA 2020, Kinshasa</span>
+        </div>
+        <div class="article__body">
+          <p>Heshima Initiative veut améliorer la santé et la dignité menstruelles des filles vulnérables, en particulier celles issues de milieux modestes en République démocratique du Congo.</p>
+          <p>Chaque femme et chaque fille mérite de pouvoir gérer sa santé menstruelle sans honte, sans peur et sans difficulté financière. En RDC, 14 % de la population a accès à un assainissement amélioré (Banque mondiale, 2022).</p>
+          <span class="article__src">D’après la proposition de projet Heshima Initiative Congo.</span>
+        </div>
+      </div>
+    </dialog>
+    <dialog class="article article--tidal article--b" id="maillon-02" aria-labelledby="maillon-02-t" data-lenis-prevent>
+      <div class="article__inner">
+        <button class="article__close" type="button" data-close>Fermer <i aria-hidden="true"></i></button>
+        <p class="article__num">Maillon 02 sur 06 · Rester à l’école</p>
+        <h2 class="article__title" id="maillon-02-t">Éducation des filles</h2>
+        <p class="article__lead">En RDC, les filles ne manquent pas l’école à cause de leur corps. Elles la manquent à cause de ce qui les entoure.</p>
+        <div class="article__fig">
+          <strong class="article__big">1 sur 4</strong>
+          <p>Jusqu’à une fille sur quatre manque au moins un jour d’école par mois à cause de son cycle menstruel.</p>
+          <span class="article__src">Source : CRS, Mbandaka, 2016</span>
+        </div>
+        <div class="article__body">
+          <p>Des produits qu’elles ne peuvent pas se payer, des toilettes sans intimité, des enseignants qui n’en parlent jamais : 72 % des écolières de Kinshasa n’ont jamais parlé d’hygiène menstruelle avec un enseignant, et 70 % des filles ne savaient pas que les cycles menstruels sont un processus biologique normal (UNICEF / CRS, 2018).</p>
+          <p>Heshima veut créer des espaces où les cycles menstruels peuvent être compris, discutés et vécus sans honte, sans peur et sans silence. Comprendre les cycles menstruels ne devrait jamais être un privilège.</p>
+          <span class="article__src">D’après la proposition de projet Heshima Initiative Congo.</span>
+        </div>
+      </div>
+    </dialog>
+    <dialog class="article article--mul article--c" id="maillon-03" aria-labelledby="maillon-03-t" data-lenis-prevent>
+      <div class="article__inner">
+        <button class="article__close" type="button" data-close>Fermer <i aria-hidden="true"></i></button>
+        <p class="article__num">Maillon 03 sur 06 · Un produit, trois retombées</p>
+        <h2 class="article__title" id="maillon-03-t">Autonomie des femmes</h2>
+        <p class="article__lead">Un seul kit réutilisable, fabriqué localement, protège une fille, paie le salaire d’une femme et garde l’argent dans la communauté.</p>
+        <div class="article__fig">
+          <strong class="article__big">78,9 %</strong>
+          <p>de la population de la RDC vit avec moins de 2,15 $ par jour.</p>
+          <span class="article__src">Source : Banque mondiale, octobre 2024</span>
+        </div>
+        <div class="article__body">
+          <p>Heshima soutient l’éducation des filles et la participation sociale et économique des femmes. Les solutions sont conçues, pilotées et dirigées au Congo, avec les Congolaises au centre.</p>
+          <p>Si chaque fille avait accès aux produits menstruels et à une information exacte, toute une génération de femmes accéderait au leadership sans le poids de la honte.</p>
+          <span class="article__src">D’après la proposition de projet Heshima Initiative Congo.</span>
+        </div>
+      </div>
+    </dialog>
+    <dialog class="article article--lav article--b" id="maillon-04" aria-labelledby="maillon-04-t" data-lenis-prevent>
+      <div class="article__inner">
+        <button class="article__close" type="button" data-close>Fermer <i aria-hidden="true"></i></button>
+        <p class="article__num">Maillon 04 sur 06 · Un seul standard</p>
+        <h2 class="article__title" id="maillon-04-t">Production locale</h2>
+        <p class="article__lead">L’approvisionnement local ne signifie aucun compromis sur la qualité.</p>
+        <div class="article__fig">
+          <strong class="article__big">12 à 18</strong>
+          <p>mois de protection pour une fille avec un seul kit réutilisable, fabriqué à partir de matériaux locaux et régionaux.</p>
+          <span class="article__src">Source : proposition de projet Heshima Initiative</span>
+        </div>
+        <div class="article__body">
+          <p>Le standard est non négociable : les matériaux sont contrôlés pour les substances réglementées, les produits ne contiennent ni parfum ni additif topique, et chaque lot est traçable. Chaque expédition est échantillonnée et consignée avant d’atteindre une fille.</p>
+          <p>Heshima aide les producteurs locaux à atteindre ce standard, par la formation, des contacts pour les tests et la documentation.</p>
+          <span class="article__src">D’après la proposition de projet Heshima Initiative Congo.</span>
+        </div>
+      </div>
+    </dialog>
+    <dialog class="article article--tidal article--c" id="maillon-05" aria-labelledby="maillon-05-t" data-lenis-prevent>
+      <div class="article__inner">
+        <button class="article__close" type="button" data-close>Fermer <i aria-hidden="true"></i></button>
+        <p class="article__num">Maillon 05 sur 06 · Des preuves solides</p>
+        <h2 class="article__title" id="maillon-05-t">Recherche et données</h2>
+        <p class="article__lead">Nous mesurons ce que nous faisons, publions ce que nous apprenons et laissons les données guider nos décisions.</p>
+        <div class="article__fig">
+          <strong class="article__big">100</strong>
+          <p>filles pour le premier pilote, à Kinshasa, et les données de référence sur lesquelles tout le reste repose.</p>
+          <span class="article__src">Source : proposition de projet Heshima Initiative</span>
+        </div>
+        <div class="article__body">
+          <p>Les données sont collectées avant chaque distribution, puis tous les six mois : usage des produits, assiduité scolaire, résultats de santé et évolution des attitudes.</p>
+          <p>C’est ainsi qu’Heshima prouve son impact, améliore chaque cohorte et donne à son plaidoyer des preuves solides.</p>
+          <span class="article__src">D’après la proposition de projet Heshima Initiative Congo.</span>
+        </div>
+      </div>
+    </dialog>
+    <dialog class="article article--mul article--a" id="maillon-06" aria-labelledby="maillon-06-t" data-lenis-prevent>
+      <div class="article__inner">
+        <button class="article__close" type="button" data-close>Fermer <i aria-hidden="true"></i></button>
+        <p class="article__num">Maillon 06 sur 06 · Du terrain au bureau des politiques</p>
+        <h2 class="article__title" id="maillon-06-t">Politiques publiques</h2>
+        <p class="article__lead">Ce que nous apprenons des filles et des écoles alimente directement le cadre que nous présentons aux décideurs.</p>
+        <div class="article__fig">
+          <strong class="article__big">0</strong>
+          <p>politique nationale dédiée à la santé menstruelle en RDC, à notre connaissance.</p>
+          <span class="article__src">Source : Heshima policy review, 2025</span>
+        </div>
+        <div class="article__body">
+          <p>Heshima veut faire entrer la santé menstruelle dans les débats plus larges sur l’éducation, la santé publique, l’égalité de genre et la politique sociale, et contribuer à des réponses institutionnelles plus durables.</p>
+          <p>Transformer les expériences en preuves. Transformer les preuves en changement.</p>
+          <span class="article__src">D’après la proposition de projet Heshima Initiative Congo.</span>
+        </div>
+      </div>
+    </dialog>
+  </section>
+
+  <!-- 6. Preuves et transparence -->
+  <div class="cover" data-cover>
+    <section class="sec preuves" id="preuves" data-preuves aria-labelledby="preuves-title">
+      <div class="preuves__head">
+        <h2 class="preuves__title" id="preuves-title">Ce que nous mesurons, nous le publions.</h2>
+        <p class="preuves__note">Premiers résultats publiés à la fin du pilote, y compris ce qui n’a pas marché.</p>
+      </div>
+      <ol class="proofs">
+        <li class="proof" data-proof>
+          <span class="proof__rule"></span>
+          <h3>Avant chaque distribution, puis tous les six mois</h3>
+          <p>Usage des produits, assiduité scolaire, santé, évolution des regards : nous posons les mêmes questions simples, pour voir ce qui change vraiment.</p>
+          <span class="proof__plate" aria-hidden="true"></span>
+        </li>
+        <li class="proof" data-proof>
+          <span class="proof__rule"></span>
+          <h3>Chaque lot est traçable</h3>
+          <p>La production locale suit un standard écrit, sans compromis. Chaque envoi est échantillonné et contrôlé avant d’arriver à une fille.</p>
+          <span class="proof__plate" aria-hidden="true"></span>
+        </li>
+        <li class="proof" data-proof>
+          <span class="proof__rule"></span>
+          <h3>Les obstacles, nous les nommons</h3>
+          <p>Nous commençons par un petit pilote bien mesuré. Nos rapports disent aussi ce qui bloque, et ce que nous changeons en conséquence.</p>
+          <span class="proof__plate" aria-hidden="true"></span>
+        </li>
+      </ol>
+      <div class="veil" data-preuves-veil></div>
+    </section>
+  </div>
+
+  <!-- 7. Kinshasa -->
+  <section class="sec kinshasa on-dark" id="kinshasa" data-kinshasa aria-labelledby="kinshasa-title">
+    <p class="kinshasa__coord">4°19′ S · 15°19′ E</p>
+    <h2 class="kinshasa__giant" id="kinshasa-title" data-giant>Kinshasa</h2>
+    <div class="kinshasa__col1" data-kin-col>
+      <small>Notre première étape</small>
+      <p>Notre travail commence à Kinshasa. Nous cherchons un orphelinat ou une école prêts à accueillir un premier pilote, pour 100 filles.</p>
+    </div>
+    <p class="kinshasa__col2" data-kin-col>Basée en France, enracinée au Congo. Heshima a été fondée par une Congolaise installée en France, qui parle français et lingala. Les solutions sont conçues, pilotées et dirigées au Congo, avec les Congolaises au centre.</p>
+    <div class="kinshasa__ctas" data-kin-col>
+      <a class="btn btn--tidal" href="#rejoindre">Soutenir le pilote</a>
+      <a class="link" href="mailto:contact.heshimainitiative@gmail.com?subject=Une%20%C3%A9cole%20ou%20un%20orphelinat%20%C3%A0%20Kinshasa">Vous connaissez une école ou un orphelinat à Kinshasa ? <span aria-hidden="true">→</span></a>
+    </div>
+  </section>
+
+  <!-- 8. La voix des filles -->
+  <section class="sec voix" data-voix aria-labelledby="voix-title">
+    <h2 class="voix__title" id="voix-title">Cette place est la leur.</h2>
+    <p class="voix__sub">Ici, les filles de Kinshasa prendront la parole. Leurs premiers témoignages arriveront avec le pilote.</p>
+    <ul class="slots" data-slots>
+      <li class="slot" data-slot>
+        <svg aria-hidden="true"><rect x="1" y="1" rx="12" pathLength="1" stroke-dasharray="1" stroke-dashoffset="0"/></svg>
+        <figure class="temoin">
+          <span class="slot__q" aria-hidden="true" data-slot-q>«</span>
+          <blockquote class="temoin__q"><p>Avant, je restais chez moi trois jours par mois. Aujourd’hui, je garde ma place au premier rang.</p></blockquote>
+          <figcaption class="temoin__who">
+            <span class="temoin__photo" data-slot-photo><img src="assets/temoignages/temoin-grace-fictif.png" alt="" width="200" height="200" loading="lazy" decoding="async"></span>
+            <span class="temoin__id"><strong>Grâce</strong>20 ans, étudiante, Kinshasa</span>
+          </figcaption>
+        </figure>
+      </li>
+      <li class="slot" data-slot>
+        <svg aria-hidden="true"><rect x="1" y="1" rx="12" pathLength="1" stroke-dasharray="1" stroke-dashoffset="0"/></svg>
+        <figure class="temoin">
+          <span class="slot__q" aria-hidden="true" data-slot-q>«</span>
+          <blockquote class="temoin__q"><p>Ce que je couds ici reste ici&#8239;: chaque kit part chez une fille de mon quartier.</p></blockquote>
+          <figcaption class="temoin__who">
+            <span class="temoin__photo" data-slot-photo><img src="assets/temoignages/temoin-esther-fictif.png" alt="" width="200" height="200" loading="lazy" decoding="async"></span>
+            <span class="temoin__id"><strong>Esther</strong>42 ans, couturière, Kinshasa</span>
+          </figcaption>
+        </figure>
+      </li>
+      <li class="slot" data-slot>
+        <svg aria-hidden="true"><rect x="1" y="1" rx="12" pathLength="1" stroke-dasharray="1" stroke-dashoffset="0"/></svg>
+        <figure class="temoin">
+          <span class="slot__q" aria-hidden="true" data-slot-q>«</span>
+          <blockquote class="temoin__q"><p>Après l’atelier, même les garçons ont posé des questions. Dans ma classe, on n’en parle plus à voix basse.</p></blockquote>
+          <figcaption class="temoin__who">
+            <span class="temoin__photo" data-slot-photo><img src="assets/temoignages/temoin-nadege-fictif.png" alt="" width="200" height="200" loading="lazy" decoding="async"></span>
+            <span class="temoin__id"><strong>Nadège</strong>32 ans, enseignante, Kinshasa</span>
+          </figcaption>
+        </figure>
+      </li>
+    </ul>
+    <p class="voix__note">Témoignages fictifs, pour la maquette&#8239;: les noms, les portraits et les paroles sont inventés.</p>
+    <!-- Filtre bicolore des portraits : ombres en Mulberry (#5F0032), lumières en rose (#F89EE8) -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+      <filter id="duo-heshima" color-interpolation-filters="sRGB">
+        <feColorMatrix type="matrix" values=".2126 .7152 .0722 0 0  .2126 .7152 .0722 0 0  .2126 .7152 .0722 0 0  0 0 0 1 0"/>
+        <feComponentTransfer>
+          <feFuncR type="table" tableValues="0.373 0.973"/>
+          <feFuncG type="table" tableValues="0 0.620"/>
+          <feFuncB type="table" tableValues="0.196 0.910"/>
+        </feComponentTransfer>
+      </filter>
+    </svg>
+  </section>
+
+  <!-- 9. Partenaires -->
+  <section class="sec partenaires" id="partenaires" aria-labelledby="partenaires-title">
+    <h2 class="partenaires__title" id="partenaires-title">Il reste de la place à nos côtés.</h2>
+    <p class="partenaires__sub">Écoles, fabricants, chercheurs, fondations : nous cherchons nos premiers partenaires pour le pilote de Kinshasa.</p>
+    <ul class="logos" data-logos aria-hidden="true">
+      <li data-logo><div class="is-filled on-citron"><img src="assets/logo-heshima-rdc-bordeaux.svg" alt="Heshima RDC" width="250" height="60"></div></li>
+      <li data-logo><div class="is-filled is-logo on-hibiscus"><span style="--logo:url(assets/partenaires/logoipsum-1-symbole.svg)"></span></div></li>
+      <li data-logo><div class="is-filled is-logo on-bordeaux"><span style="--logo:url(assets/partenaires/logoipsum-2-symbole.svg)"></span></div></li>
+      <li data-logo><div class="is-filled is-logo on-citron"><span style="--logo:url(assets/partenaires/logoipsum-3-symbole.svg)"></span></div></li>
+      <li data-logo><div class="is-filled is-logo on-hibiscus"><span style="--logo:url(assets/partenaires/logoipsum-4-symbole.svg)"></span></div></li>
+    </ul>
+    <p class="logos__note">Logos fictifs, pour la maquette.</p>
+    <div class="partenaires__ctas">
+      <a class="btn btn--dark" href="mailto:contact.heshimainitiative@gmail.com?subject=Partenariat">Devenir partenaire</a>
+      <a class="link" href="mailto:contact.heshimainitiative@gmail.com?subject=Proposition%20de%20projet">Recevoir la proposition de projet <span aria-hidden="true">→</span></a>
+    </div>
+  </section>
+
+  <!-- 10. Nous rejoindre -->
+  <section class="sec rejoindre on-dark" id="rejoindre" aria-labelledby="rejoindre-title">
+    <h2 class="sr" id="rejoindre-title">Nous rejoindre</h2>
+    <ul class="ways" data-ways>
+      <li class="way" data-way><a href="mailto:contact.heshimainitiative@gmail.com?subject=S%27associer%20au%20pilote">
+        <span class="way__name">S’associer <span class="way__arrow" aria-hidden="true">→</span></span>
+        <p class="way__desc">Une école, une entreprise, une fondation : construisons le pilote ensemble.</p>
+      </a></li>
+      <li class="way" data-way><a href="mailto:contact.heshimainitiative@gmail.com?subject=Soutenir%20Heshima">
+        <span class="way__name">Donner <span class="way__arrow" aria-hidden="true">→</span></span>
+        <p class="way__desc">Chaque don finance des produits, des ateliers et la collecte de données.</p>
+      </a></li>
+      <li class="way" data-way><a href="https://www.instagram.com/heshima.initiative.drc/" target="_blank" rel="noopener">
+        <span class="way__name">Relayer <span class="way__arrow" aria-hidden="true">→</span></span>
+        <p class="way__desc">Partager nos messages, parler des cycles menstruels autour de soi, sans honte.</p>
+      </a></li>
+    </ul>
+
+    <footer class="footer">
+      <form class="news" data-news novalidate>
+        <label for="news-email">Les nouvelles du pilote, une fois par mois</label>
+        <div class="news__row">
+          <input id="news-email" type="email" name="email" placeholder="Votre e-mail" autocomplete="email">
+          <button class="btn btn--tidal" type="submit">S’inscrire</button>
+        </div>
+        <p class="news__status" role="status" data-news-status></p>
+      </form>
+      <div class="footer__contact">
+        <a href="https://www.instagram.com/heshima.initiative.drc/" target="_blank" rel="noopener">@heshima.initiative.drc</a>
+        <a href="mailto:contact.heshimainitiative@gmail.com">contact.heshimainitiative@gmail.com</a>
+        <p>FR · EN · DE</p>
+      </div>
+      <div class="footer__end">
+        <p class="footer__sign">MADE HERE, FOR HER</p>
+        <p>© 2026 Heshima Initiative</p>
+      </div>
+    </footer>
+  </section>
+
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.30/dist/lenis.min.js"></script>
+<script>
+(() => {
+  const root = document.documentElement;
+  const $ = (s, c = document) => c.querySelector(s);
+  const $$ = (s, c = document) => [...c.querySelectorAll(s)];
+
+  /* Toujours repartir du haut : l'ouverture de la bannière se joue à chaque chargement */
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  window.addEventListener('beforeunload', () => window.scrollTo(0, 0));
+  window.scrollTo(0, 0);
+
+  /* Découpe la phrase du manifeste en mots. Sans JS, la phrase reste lisible telle quelle. */
+  $$('[data-words]').forEach((el) => {
+    const words = el.textContent.trim().split(/\s+/);
+    el.textContent = '';
+    words.forEach((w, i) => {
+      const s = document.createElement('span');
+      s.className = 'w';
+      s.textContent = w;
+      el.appendChild(s);
+      if (i < words.length - 1) el.appendChild(document.createTextNode(' '));
+    });
+  });
+
+  const hasGSAP = !!(window.gsap && window.ScrollTrigger);
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const animated = hasGSAP && !reduce;
+  if (!hasGSAP) { /* librairies non chargées : la page reste statique, empilée et complète */
+    window.__staticPage = true;
+    root.classList.remove('motion');
+  }
+  if (hasGSAP) gsap.registerPlugin(ScrollTrigger);
+  const EASE = 'expo.out';
+  let lenis = null;
+
+  /* ---------- Barre de menu ---------- */
+  /* Elle se cache quand on descend, revient quand on remonte (ou dès qu'un élément y prend le focus),
+     et prend un fond clair dès que la bannière est recouverte. */
+  const nav = $('[data-nav]');
+  const manifeste = $('[data-manifeste]');
+  let lastY = 0;
+  const updateNav = (y) => {
+    if (!nav.classList.contains('is-open')) {
+      if (y > 140 && y > lastY + 4) nav.classList.add('is-hidden');
+      else if (y < lastY - 4 || y <= 140) nav.classList.remove('is-hidden');
+    }
+    nav.classList.toggle('is-solid', manifeste.getBoundingClientRect().top <= nav.offsetHeight);
+    lastY = y;
+  };
+
+  /* ---------- Menu mobile ---------- */
+  const menu = $('[data-menu]');
+  const toggle = $('[data-menu-toggle]');
+  const toggleLabel = $('[data-menu-label]');
+  const main = $('main');
+  const skip = $('.skip');
+  const menuItems = () => [...$$('.menu__links a', menu), $('.menu__foot', menu)];
+  const openMenu = () => {
+    menu.hidden = false;
+    nav.classList.add('is-open');
+    nav.classList.remove('is-hidden');
+    root.classList.add('menu-open');
+    toggle.setAttribute('aria-expanded', 'true');
+    toggleLabel.textContent = 'Fermer';
+    main.inert = true;
+    skip.inert = true;
+    if (lenis) lenis.stop();
+    if (animated) {
+      gsap.killTweensOf([menu, ...menuItems()]);
+      gsap.fromTo(menu, { clipPath: 'inset(0% 0% 100% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.8, ease: EASE });
+      gsap.fromTo(menuItems(), { yPercent: 40, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 0.8, ease: EASE, stagger: 0.05, delay: 0.08 });
+    }
+    $('a', menu).focus();
+  };
+  const closeMenu = ({ instant = false, focusToggle = true } = {}) => {
+    if (menu.hidden) return;
+    nav.classList.remove('is-open');
+    root.classList.remove('menu-open');
+    toggle.setAttribute('aria-expanded', 'false');
+    toggleLabel.textContent = 'Menu';
+    main.inert = false;
+    skip.inert = false;
+    if (lenis) lenis.start();
+    const hide = () => {
+      menu.hidden = true;
+      if (hasGSAP) gsap.set([menu, ...menuItems()], { clearProps: 'all' });
+    };
+    if (animated && !instant) {
+      gsap.killTweensOf([menu, ...menuItems()]);
+      gsap.to(menu, { clipPath: 'inset(0% 0% 100% 0%)', duration: 0.4, ease: EASE, onComplete: hide });
+    } else hide();
+    if (focusToggle) toggle.focus();
+  };
+  toggle.addEventListener('click', () => (menu.hidden ? openMenu() : closeMenu()));
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !menu.hidden) closeMenu(); });
+  const wide = matchMedia('(min-width: 1221px)');
+  if (wide.addEventListener) wide.addEventListener('change', (e) => { if (e.matches) closeMenu({ instant: true, focusToggle: false }); });
+
+  /* ---------- Liens internes ---------- */
+  /* Défilement doux vers la section, puis le focus clavier s'y pose. Les versions EN et DE
+     ne sont pas encore en ligne : leurs liens ne font rien. */
+  const focusTarget = (el) => {
+    if (!el.matches('a, button, input, [tabindex]')) el.setAttribute('tabindex', '-1');
+    el.focus({ preventScroll: true });
+  };
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('a[href^="#"]');
+    if (!a || a.classList.contains('skip')) return;
+    if (a.closest('.lang')) { e.preventDefault(); return; }
+    if (a.closest('[data-menu]')) closeMenu({ instant: true, focusToggle: false });
+    const id = a.getAttribute('href');
+    const target = id === '#' ? null : $(id);
+    if (id !== '#' && !target) return;
+    if (!lenis) return; /* sans défilement doux, le navigateur fait le saut lui-même */
+    e.preventDefault();
+    const dest = target ? (target.closest('[data-cover]') || target) : 0;
+    lenis.scrollTo(dest, { duration: 1.6, easing: (t) => 1 - Math.pow(2, -10 * t), onComplete: () => target && focusTarget(target) });
+  });
+
+  /* ---------- Lettre d'information : la maquette n'envoie rien ---------- */
+  const form = $('[data-news]');
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    $('[data-news-status]', form).textContent = 'Maquette : l’inscription sera branchée à la mise en ligne du site.';
+  });
+
+  /* ---------- Articles des maillons ----------
+     Un clic ouvre l'article du maillon dans une fenêtre (dialog) : la bande s'agrandit depuis sa place jusqu'à prendre
+     tout l'écran, les autres maillons s'écartent, puis le texte monte. Échap ou « Fermer » la referment, et la bande
+     reprend sa place. Sans animations (réglage du système, ou GSAP absent), l'article s'ouvre et se ferme d'un coup :
+     ce bloc passe donc avant les sorties anticipées plus bas. */
+  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const maillons = [...document.querySelectorAll('.maillon')];
+  /* souris ou doigt : pas d'anneau de focus ; touche Tab : l'anneau revient */
+  addEventListener('pointerdown', () => root.classList.add('by-pointer'), true);
+  addEventListener('keydown', (e) => { if (e.key === 'Tab') root.classList.remove('by-pointer'); }, true);
+  document.querySelectorAll('[data-open]').forEach((btn) => {
+    const dlg = document.getElementById(btn.dataset.open);
+    if (!dlg || typeof dlg.showModal !== 'function') return;
+    const li = btn.closest('.maillon');
+    const band = li.querySelector('.maillon__band');
+    const k = maillons.indexOf(li);
+    const parts = () => [...dlg.querySelectorAll('.article__inner > :not(.article__close)')];
+    /* la découpe qui montre seulement la place de la bande à l'écran */
+    const bandClip = () => {
+      const r = band.getBoundingClientRect();
+      const L = Math.max(0, r.left), R = Math.min(innerWidth, r.right);
+      return 'inset(' + r.top + 'px ' + (innerWidth - R) + 'px ' + (innerHeight - r.bottom) + 'px ' + L + 'px)';
+    };
+    const animated = () => window.gsap && !reduceMotion.matches;
+    let busy = false;
+    const open = () => {
+      if (busy || dlg.open) return;
+      const from = bandClip();
+      dlg.showModal();
+      dlg.scrollTop = 0;
+      if (window.__lenis) window.__lenis.stop();
+      if (!animated()) return;
+      busy = true;
+      gsap.timeline({ onComplete: () => { busy = false; } })
+        .fromTo(dlg, { clipPath: from }, { clipPath: 'inset(0px 0px 0px 0px)', duration: 0.9, ease: 'expo.inOut' })
+        .fromTo(parts(), { y: 36, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7, ease: 'power3.out', stagger: 0.06 }, 0.45);
+      const above = maillons.slice(0, k), below = maillons.slice(k + 1);
+      if (above.length) gsap.to(above, { y: -40, duration: 0.7, ease: 'power3.out' });
+      if (below.length) gsap.to(below, { y: 40, duration: 0.7, ease: 'power3.out' });
+    };
+    const close = () => {
+      if (!dlg.open || busy) return;
+      if (!animated()) { dlg.close(); return; }
+      busy = true;
+      gsap.to(maillons, { y: 0, duration: 0.6, ease: 'power2.inOut' });
+      gsap.timeline({ onComplete: () => { busy = false; dlg.close(); } })
+        .to(parts(), { y: -16, opacity: 0, duration: 0.25, ease: 'power1.in', stagger: 0.03 })
+        .fromTo(dlg, { clipPath: 'inset(0px 0px 0px 0px)' }, { clipPath: bandClip(), duration: 0.75, ease: 'expo.inOut' }, 0.12);
+    };
+    /* quelle que soit la façon dont la fenêtre se ferme : la page défile de nouveau, tout reprend sa place,
+       et le clavier revient sur le maillon */
+    dlg.addEventListener('close', () => {
+      busy = false;
+      if (window.__lenis) window.__lenis.start();
+      if (window.gsap) {
+        gsap.killTweensOf([dlg, ...parts(), ...maillons]);
+        gsap.set([dlg, ...parts(), ...maillons], { clearProps: 'clipPath,transform,opacity' });
+      }
+      btn.focus({ preventScroll: true });
+    });
+    btn.addEventListener('click', open);
+    dlg.addEventListener('cancel', (e) => { e.preventDefault(); close(); });
+    dlg.querySelectorAll('[data-close]').forEach((b) => b.addEventListener('click', close));
+  });
+
+  if (!hasGSAP) {
+    root.classList.add('is-ready');
+    const ld = $('[data-loader]');
+    if (ld) ld.remove();
+    window.addEventListener('scroll', () => updateNav(window.scrollY), { passive: true });
+    return;
+  }
+
+  /* ---------- Section en cours, soulignée dans le menu ---------- */
+  const navLinks = $$('.nav__links a');
+  navLinks.forEach((a, i) => {
+    const el = $(a.getAttribute('href'));
+    const start = el.closest('[data-cover]') || el;
+    const next = navLinks[i + 1] && $(navLinks[i + 1].getAttribute('href'));
+    const nextStart = next && (next.closest('[data-cover]') || next);
+    ScrollTrigger.create({
+      trigger: start, start: 'top 45%',
+      endTrigger: nextStart || start, end: nextStart ? 'top 45%' : 'bottom 45%',
+      onToggle: (self) => {
+        a.classList.toggle('is-active', self.isActive);
+        if (self.isActive) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current');
+      }
+    });
+  });
+
+  if (reduce) { /* moins d'animations : un fondu court à l'ouverture, rien ne bouge au défilement */
+    window.addEventListener('scroll', () => updateNav(window.scrollY), { passive: true });
+    gsap.from('[data-hero-title], [data-hero-body]', { opacity: 0, duration: 0.6, stagger: 0.08 });
+    return;
+  }
+
+  /* ---------- Défilement doux ---------- */
+  if (window.Lenis) {
+    lenis = new Lenis({ autoRaf: false, lerp: 0.09 });
+    lenis.on('scroll', (e) => { ScrollTrigger.update(); updateNav(e.scroll); });
+    gsap.ticker.add((t) => lenis.raf(t * 1000));
+    gsap.ticker.lagSmoothing(0);
+    window.__lenis = lenis;
+  } else {
+    window.addEventListener('scroll', () => updateNav(window.scrollY), { passive: true });
+  }
+
+  /* ---------- 1. Ouverture de la bannière ---------- */
+  const openHero = () => {
+    root.classList.add('is-ready');
+    gsap.timeline({ defaults: { ease: EASE } })
+      .from('[data-hero-motif]', { clipPath: 'inset(100% 0% 0% 0%)', duration: 1.4 }, 0)
+      .from('.hero__title .line > span', { yPercent: 115, duration: 1.2, stagger: 0.1 }, 0.1)
+      .from('[data-hero-body] > *', { y: 28, opacity: 0, duration: 1, stagger: 0.08 }, 0.5)
+      .from('.nav > *', { y: -24, opacity: 0, duration: 1, stagger: 0.06 }, 0.55);
+  };
+
+  /* ---------- 0. Écran de chargement : Heshima, puis « she » ---------- */
+  const loader = $('[data-loader]');
+  /* Si la connexion est très lente et que l'écran s'est déjà effacé de lui-même, on ne le rejoue pas */
+  if (loader && root.classList.contains('intro') && getComputedStyle(loader).visibility !== 'hidden') {
+    loader.style.animation = 'none';               /* le script a démarré : plus besoin de la sortie de secours */
+    const logo = $('[data-loader-logo]', loader);
+    const L = (k) => $(`[data-l="${k}"]`, logo);
+    const word = ['H', 'e', 's', 'h', 'i', 'm', 'a'].map(L);
+    const others = ['H', 'e', 'i', 'm', 'a'].map(L);   /* les lettres bordeaux : tout ce qui n'est pas « she » */
+    const dot = L('point');
+    const rdc = L('rdc');                          /* « RDC », sous le nom : il fait partie du logo */
+    const DOWN = 40;                               /* sous la ligne de base : la lettre est cachée par le bord du logo */
+    /* Le point du i est un « e » : à la taille des autres lettres, il se pose sur la ligne, juste après le h */
+    const E_ON_LINE = { x: 1.27, y: 10.35, scale: 1.784 };
+    const ZOOM = 1.5;                              /* une fois seul, « she » s'approche */
+
+    if (lenis) lenis.stop();
+    gsap.set(word, { opacity: 1, y: DOWN });
+    gsap.set(dot, { opacity: 1, transformOrigin: '0% 0%', y: DOWN });
+    gsap.set(rdc, { opacity: 1, y: 10 });            /* sous le bord bas du logo */
+
+    /* Centre du point du i à l'écran, logo à sa taille de départ : le vert pâle se referme sur lui */
+    const dotCenter = () => {
+      const r = logo.getBoundingClientRect(), vb = logo.viewBox.baseVal;
+      const k = parseFloat(getComputedStyle(logo).width) / vb.width;
+      return [r.left + r.width / 2 + (168.89 - vb.x - vb.width / 2) * k, r.top + r.height / 2 + (15.23 - vb.y - vb.height / 2) * k];
+    };
+    const done = () => {
+      loader.remove();
+      if (lenis) lenis.start();
+      ['pointerdown', 'keydown', 'wheel', 'touchstart'].forEach((t) => window.removeEventListener(t, hurry));
+    };
+
+    /* Un vrai écran de chargement : « she » reste affiché tant que la page (polices, images) n'a pas fini de charger,
+       sans jamais bloquer plus de 7 s après l'arrivée */
+    let pageReady = document.readyState === 'complete';
+    const markReady = () => { if (pageReady) return; pageReady = true; if (intro.paused()) intro.play(); };
+    if (!pageReady) { window.addEventListener('load', markReady, { once: true }); setTimeout(markReady, 7000); }
+
+    const intro = gsap.timeline({ delay: 0.1, onComplete: done });
+    intro
+      /* Heshima : les lettres montent depuis la ligne de base, dans l'ordre de lecture, puis le point du i se pose */
+      .to(word, { y: 0, duration: 0.75, ease: EASE, stagger: 0.05 }, 0)
+      .to(dot, { y: 0, duration: 0.7, ease: EASE }, 0.35)
+      .to(rdc, { y: 0, duration: 0.6, ease: EASE }, 0.45)
+      /* les lettres bordeaux redescendent : il ne reste que s, h et le point du i */
+      .to(rdc, { y: 10, duration: 0.4, ease: 'power3.in' }, 1.45)
+      .to(others, { y: DOWN, duration: 0.55, ease: 'power3.in', stagger: 0.04 }, 1.5)
+      /* le vert pâle se referme sur le point du i, le bordeaux revient */
+      .fromTo('[data-loader-citron]',
+        { clipPath: () => { const [x, y] = dotCenter(); return `circle(${Math.hypot(innerWidth, innerHeight)}px at ${x}px ${y}px)`; } },
+        { clipPath: () => { const [x, y] = dotCenter(); return `circle(0px at ${x}px ${y}px)`; }, duration: 0.8, ease: 'power3.inOut' }, 1.65)
+      /* le point du i descend sur la ligne et grandit : c'est le e de « she », qui s'approche */
+      .to(dot, { x: E_ON_LINE.x, y: E_ON_LINE.y, scale: E_ON_LINE.scale, duration: 0.8, ease: 'power3.inOut' }, 2.05)
+      .to(logo, { scale: ZOOM, duration: 1.2, ease: 'power3.inOut' }, 2.0)
+      /* le fond se lève et emporte « she » ; la bannière s'ouvre dessous */
+      .call(() => { if (!pageReady) intro.pause(); }, null, 3.55)
+      .add('exit', 3.6)
+      .add(() => openHero(), 'exit+=0.1')
+      .to('[data-loader-bg]', { clipPath: 'inset(0% 0% 100% 0%)', duration: 0.9, ease: 'expo.inOut' }, 'exit')
+      .to(logo, { y: () => -innerHeight, duration: 0.9, ease: 'expo.inOut' }, 'exit');
+
+    /* Un clic, une touche ou un geste : l'écran se dépêche (sans sauter d'étape) */
+    function hurry() { intro.timeScale(3.5); }
+    ['pointerdown', 'keydown', 'wheel', 'touchstart'].forEach((t) => window.addEventListener(t, hurry, { passive: true }));
+  } else {
+    if (loader) loader.remove();
+    openHero();
+  }
+
+  /* Une apparition au défilement se termine aussitôt si le clavier arrive dessus avant */
+  const finishOnFocus = (container, tween) => container.addEventListener('focusin', () => tween.progress(1), { once: true });
+
+  /* ---------- Animations au défilement ---------- */
+  /* Elles ne vivent que si la fenêtre les permet (même condition que le script du <head>).
+     Si la fenêtre change (zoom, rotation du téléphone), tout est défait puis refait proprement. */
+  gsap.matchMedia().add({
+    motion: '(prefers-reduced-motion: no-preference) and (min-height: 521px)',
+    desktop: '(min-width: 861px)'
+  }, (ctx) => {
+    const { motion, desktop } = ctx.conditions;
+    if (!motion) return;
+    const vh = () => window.innerHeight;
+
+    /* Tailles calculées, recalculées à chaque redimensionnement */
+    const piliers = $('[data-piliers]');
+    const track = $('[data-track]');
+    const cover = $('[data-cover]');
+    const preuves = $('[data-preuves]');
+    const setSizes = () => {
+      /* Les piliers se relaient sur place : chaque passage d'une page à la suivante dure 1,3 hauteur d'écran */
+      piliers.style.height = (innerHeight * (1 + 3 * 1.3)) + 'px';
+      /* Les preuves se fixent par le bas, le temps que Kinshasa passe par-dessus */
+      cover.style.setProperty('--cover-h', preuves.offsetHeight + 'px');
+      cover.style.setProperty('--cover-top', Math.min(0, innerHeight - preuves.offsetHeight) + 'px');
+      /* Les cadres de témoignage se tracent à leur taille réelle */
+      $$('[data-slot] svg').forEach((svg) => {
+        const w = svg.parentNode.offsetWidth, h = svg.parentNode.offsetHeight;
+        svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
+        const r = $('rect', svg);
+        r.setAttribute('width', w - 2);
+        r.setAttribute('height', h - 2);
+      });
+    };
+    setSizes();
+    ScrollTrigger.addEventListener('refreshInit', setSizes);
+
+    /* 1. « Her dignity. » prend la place vide en haut à droite : la ligne glisse jusqu'au bord droit pendant que le texte s'efface
+          (il sort aussi de la navigation au clavier tant qu'il est caché). */
+    const heroTitle = $('[data-hero-title]');
+    const forceLine = heroTitle.querySelectorAll('.line')[0];   /* « Her dignity. », la ligne courte */
+    const slideToEdge = () => {
+      const word = forceLine.firstElementChild;
+      /* La marge de page : le titre est décalé de 0,03em vers la gauche pour aligner le dessin des lettres */
+      const pad = heroTitle.offsetLeft + parseFloat(getComputedStyle(heroTitle).fontSize) * 0.03;
+      return Math.max(0, root.clientWidth - pad - (heroTitle.offsetLeft + word.offsetLeft + word.offsetWidth));
+    };
+    gsap.timeline({
+      scrollTrigger: { trigger: '[data-hero-wrap]', start: 'top top', end: () => '+=' + vh() * 0.7, scrub: 1, invalidateOnRefresh: true }
+    })
+      .fromTo(forceLine, { x: 0 }, { x: slideToEdge, ease: 'none', duration: 1 }, 0)
+      .fromTo('[data-hero-body]', { autoAlpha: 1 }, { autoAlpha: 0, ease: 'none', duration: 0.3 }, 0)
+      /* une fois le texte effacé, on s'approche encore : les traits s'élargissent */
+      .fromTo('[data-hero-motif] svg', { scale: 1 }, { scale: 1.15, ease: 'none', duration: 0.7 }, 0.3);
+
+    /* Le manifeste glisse par-dessus, la bannière recule */
+    gsap.timeline({
+      scrollTrigger: { trigger: '[data-manifeste]', start: 'top bottom', end: 'top top', scrub: true, invalidateOnRefresh: true }
+    })
+      .fromTo('[data-hero-inner]', { scale: 1, borderRadius: 0 }, { scale: 0.92, borderRadius: 16, ease: 'none' }, 0)
+      .fromTo('[data-hero-veil]', { opacity: 0 }, { opacity: 0.2, ease: 'none' }, 0);
+
+    /* 2. Manifeste : la phrase se colore mot par mot, puis la définition se pose */
+    const words = $$('[data-words] .w');
+    gsap.set(words, { opacity: 0.16 });
+    gsap.set('[data-def-rule]', { scaleX: 0 });
+    gsap.set('[data-def-item]', { yPercent: 110 });
+    gsap.timeline({
+      scrollTrigger: { trigger: '[data-manifeste]', start: 'top 30%', end: 'top -60%', scrub: 0.6 }
+    })
+      .to(words, { opacity: 1, ease: 'none', duration: 0.3, stagger: 0.12 })
+      .to('[data-def-rule]', { scaleX: 1, ease: 'none', duration: 0.5 }, '-=0.1')
+      .to('[data-def-item]', { yPercent: 0, ease: 'none', duration: 0.5, stagger: 0.12 }, '-=0.25');
+
+    /* Le constat glisse par-dessus, le manifeste recule */
+    gsap.timeline({
+      scrollTrigger: { trigger: '[data-constat]', start: 'top bottom', end: 'top top', scrub: true }
+    })
+      .to('[data-man-inner]', { scale: 0.94, borderRadius: 16, ease: 'none' }, 0)
+      .to('[data-man-veil]', { opacity: 0.18, ease: 'none' }, 0);
+
+    /* 3. Constat : un chiffre à la fois */
+    const stats = $$('[data-stat]');
+    const progItems = $$('[data-prog] li');
+    const counter = $('[data-count]');
+    let countTween = null;
+    let activeStat = 0;
+    const setStat = (i) => {
+      if (i === activeStat) return;
+      if (i === 1 && activeStat === 0) {
+        const o = { v: 0 };
+        countTween = gsap.to(o, { v: +counter.dataset.count, duration: 0.8, ease: EASE, onUpdate: () => { counter.textContent = Math.round(o.v); } });
+      }
+      activeStat = i;
+      progItems.forEach((li, k) => li.classList.toggle('is-on', k === i));
+    };
+    gsap.set(stats.slice(1), { opacity: 0, yPercent: 30 });
+    gsap.timeline({
+      scrollTrigger: {
+        trigger: '[data-constat]', start: 'top top', end: 'bottom bottom', scrub: 0.6,
+        onUpdate: (self) => setStat(self.progress < 0.29 ? 0 : self.progress < 0.71 ? 1 : 2)
+      }
+    })
+      /* Le chiffre sortant s'efface avant que le suivant arrive : ils ne se superposent jamais */
+      .to({}, { duration: 0.6 })
+      .addLabel('a')
+      .to(stats[0], { opacity: 0, yPercent: -25, ease: 'none', duration: 0.45 }, 'a')
+      .to(stats[1], { opacity: 1, yPercent: 0, ease: 'none', duration: 0.55 }, 'a+=0.45')
+      .to('[data-prog-bar]', { scaleX: 0.667, ease: 'none', duration: 1 }, 'a')
+      .to({}, { duration: 0.6 })
+      .addLabel('b')
+      .to(stats[1], { opacity: 0, yPercent: -25, ease: 'none', duration: 0.45 }, 'b')
+      .to(stats[2], { opacity: 1, yPercent: 0, ease: 'none', duration: 0.55 }, 'b+=0.45')
+      .to('[data-prog-bar]', { scaleX: 1, ease: 'none', duration: 1 }, 'b')
+      .to({}, { duration: 0.6 });
+
+    /* 4. Piliers : la section se fige. Les quatre pages, collées bord à bord, forment une seule bande
+          qui glisse d'une page à l'autre : ni ombre ni espace entre elles. Chaque page s'arrête un moment
+          à l'écran. Quand une page arrive, son texte se pose : les lignes montent l'une après l'autre.
+          Départ et arrivée en douceur, jamais d'à-coup. */
+    const cards = $$('.pilier', track);
+    /* chaque page : pour chaque ligne du texte, la ligne et sa copie colorée, animées ensemble */
+    const texts = cards.map((c) => {
+      const blocks = $$('.pilier__text', c);
+      return [...blocks[0].children].map((el, r) => blocks.map((b) => b.children[r]));
+    });
+    const lines = texts.flat(2);
+    const HOLD = 0.55, MOVE = 1;
+    const at = (i) => HOLD + (i - 1) * (MOVE + HOLD);
+    const relay = gsap.timeline({
+      scrollTrigger: { trigger: piliers, start: 'top top', end: 'bottom bottom', scrub: 1, invalidateOnRefresh: true }
+    });
+    relay.to({}, { duration: HOLD });
+    for (let i = 1; i < cards.length; i++) {
+      relay.to(track, { x: () => -track.clientWidth * i, snap: 'x', duration: MOVE, ease: 'power2.inOut' }, at(i));
+      texts[i].forEach((pair, r) => relay.fromTo(pair, { y: 36, opacity: 0 },
+        { y: 0, opacity: 1, duration: MOVE * 0.35, ease: 'power2.out' }, at(i) + MOVE * 0.55 + r * MOVE * 0.05));
+      relay.to({}, { duration: HOLD });
+    }
+    /* Le texte de la première page se pose à l'arrivée sur la section */
+    gsap.set(texts[0].flat(), { y: 36, opacity: 0 });
+    const first = gsap.timeline({ scrollTrigger: { trigger: piliers, start: 'top 55%', toggleActions: 'play none none none' } });
+    texts[0].forEach((pair, r) => first.to(pair, { y: 0, opacity: 1, duration: 0.8, ease: 'power3.out' }, r * 0.08));
+    gsap.to('[data-piliers-meter]', { scaleX: 1, ease: 'none', scrollTrigger: { trigger: piliers, start: 'top top', end: 'bottom bottom', scrub: 0.6 } });
+
+    /* 5. Chaîne : chaque maillon reçoit sa bande de couleur (le plein), de la santé jusqu'aux lois.
+          L'animation se joue d'elle-même à l'arrivée sur la section, sans avoir à défiler : les bandes s'ouvrent
+          l'une après l'autre, en hauteur, depuis une fente au milieu de la rangée. Les articles s'ouvrent à tout moment.
+          Départ et arrivée de la découpe donnés tous deux : relue, elle serait abrégée par le navigateur (« inset(50% 0%) »). */
+    gsap.timeline({ scrollTrigger: { trigger: '.maillons', start: 'center 80%', toggleActions: 'play none none none' } })
+      .fromTo('[data-band]', { clipPath: 'inset(50% 0% 50% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.85, ease: 'expo.out', stagger: 0.14 });
+
+    /* 6. Preuves : donner de l'espace. Joué une fois, à l'arrivée, sans avoir à défiler.
+          Le titre arrive à l'étroit, tout petit dans son coin ; il grandit jusqu'à occuper toute sa colonne.
+          Chaque preuve est d'abord un aplat plein : il se replie en une simple ligne de mesure et laisse la place au texte,
+          qui monte dans l'espace libéré. */
+    gsap.timeline({ scrollTrigger: { trigger: '.preuves__title', start: 'top 62%', toggleActions: 'play none none none' } })
+      .fromTo('.preuves__title', { scale: 0.34, transformOrigin: '0% 0%' }, { scale: 1, duration: 1.8, ease: 'power3.out' })
+      .from('.preuves__note', { y: 24, opacity: 0, duration: 0.8, ease: 'power3.out' }, 0.7);
+    $$('[data-proof]').forEach((p) => {
+      const plate = $('.proof__plate', p);
+      gsap.timeline({ scrollTrigger: { trigger: p, start: 'top 82%', toggleActions: 'play none none none' } })
+        .fromTo(plate, { scaleY: 1, autoAlpha: 1 }, { scaleY: 0, duration: 0.95, ease: 'expo.inOut' })
+        .from($$('h3, p', p), { y: 28, opacity: 0, duration: 0.8, ease: 'power3.out', stagger: 0.08 }, 0.4)
+        .set(plate, { autoAlpha: 0 });
+    });
+
+    /* Kinshasa glisse par-dessus, les preuves reculent */
+    gsap.timeline({
+      scrollTrigger: { trigger: '[data-kinshasa]', start: 'top bottom', end: 'top top', scrub: true, invalidateOnRefresh: true }
+    })
+      .to(preuves, { scale: 0.95, borderRadius: 16, transformOrigin: () => '50% ' + (preuves.offsetHeight - innerHeight / 2) + 'px', ease: 'none' }, 0)
+      .to('[data-preuves-veil]', { opacity: 0.18, ease: 'none' }, 0);
+
+    /* 3 bis. Qui sommes-nous : chaque partie se joue une fois, quand elle arrive à l'écran.
+          La présentation monte ; les trois obstacles se posent l'un après l'autre ;
+          puis la bande bordeaux entre par le bord droit (le plein prend sa place) et « Les trois peuvent changer. » s'y lève. */
+    gsap.from('[data-qui-lead]', { y: 32, opacity: 0, duration: 1, ease: 'power3.out', scrollTrigger: { trigger: '[data-qui-lead]', start: 'top 82%', toggleActions: 'play none none none' } });
+    gsap.timeline({ scrollTrigger: { trigger: '[data-qui-conv]', start: 'top 74%', toggleActions: 'play none none none' } })
+      .from('[data-qui-in]', { y: 24, opacity: 0, duration: 0.8, ease: 'power3.out', stagger: 0.5 }, 0)
+      .from('[data-qui-vide]', { y: 40, opacity: 0, duration: 0.9, ease: 'power3.out', stagger: 0.16 }, 0.25);
+    gsap.timeline({ scrollTrigger: { trigger: '[data-qui-plein]', start: 'top 80%', toggleActions: 'play none none none' } })
+      .from('[data-qui-band]', { scaleX: 0, duration: 1.1, ease: 'expo.inOut' })
+      .from('[data-qui-change]', { yPercent: 110, duration: 1, ease: 'expo.out' }, 0.6);
+
+    /* 7. Kinshasa : le nom glisse de droite à gauche, les colonnes montent */
+    gsap.set('[data-giant]', { xPercent: 10 });
+    gsap.to('[data-giant]', { xPercent: -18, ease: 'none', scrollTrigger: { trigger: '[data-kinshasa]', start: 'top bottom', end: 'bottom top', scrub: true } });
+    finishOnFocus($('[data-kinshasa]'), gsap.from('[data-kin-col]', { y: 48, opacity: 0, duration: 1.2, ease: EASE, stagger: 0.1, scrollTrigger: { trigger: '[data-kinshasa]', start: 'top 35%', toggleActions: 'play none none none' } }));
+
+    /* 8. Voix : joué une fois, à l'arrivée, sans défilement à suivre. Pour chaque témoignage, le cadre se dessine ;
+          le portrait s'ouvre en cercle depuis son centre et prend sa place ; les guillemets tombent, la parole monte,
+          puis le nom se pose. Les témoignages se suivent de près. */
+    const vt = gsap.timeline({ scrollTrigger: { trigger: '[data-slots]', start: 'top 75%', toggleActions: 'play none none none' } });
+    $$('[data-slot]').forEach((s, i) => {
+      const at = i * 0.22;
+      vt.fromTo($('rect', s), { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 1.1, ease: 'power2.inOut' }, at)
+        .fromTo($('[data-slot-photo]', s), { clipPath: 'circle(0% at 50% 50%)', scale: 1.25 }, { clipPath: 'circle(50% at 50% 50%)', scale: 1, duration: 0.9, ease: 'expo.out' }, at + 0.35)
+        .from($('[data-slot-q]', s), { y: -40, opacity: 0, duration: 0.6, ease: 'power3.out' }, at + 0.4)
+        .from([$('.temoin__q', s), $('.temoin__id', s)], { y: 22, opacity: 0, duration: 0.7, ease: 'power3.out', stagger: 0.12 }, at + 0.5);
+    });
+
+    /* 9. Partenaires : les cases arrivent de gauche à droite */
+    gsap.from('[data-logo]', { y: 28, opacity: 0, duration: 0.8, ease: EASE, stagger: 0.06, scrollTrigger: { trigger: '[data-logos]', start: 'top 85%', toggleActions: 'play none none none' } });
+
+    /* 10. Nous rejoindre : les trois lignes montent l'une après l'autre */
+    finishOnFocus($('[data-ways]'), gsap.from('[data-way]', { yPercent: 40, opacity: 0, duration: 1.2, ease: EASE, stagger: 0.1, scrollTrigger: { trigger: '[data-ways]', start: 'top 80%', toggleActions: 'play none none none' } }));
+
+    /* Si la fenêtre ne permet plus les animations : on rend les tailles et les textes d'origine */
+    return () => {
+      ScrollTrigger.removeEventListener('refreshInit', setSizes);
+      if (countTween) countTween.kill();
+      piliers.style.height = '';
+      gsap.set([track, ...lines], { clearProps: 'transform,opacity' });
+      cover.style.removeProperty('--cover-h');
+      cover.style.removeProperty('--cover-top');
+      counter.textContent = counter.dataset.count;
+      progItems.forEach((li, k) => li.classList.toggle('is-on', k === 0));
+    };
+  });
+
+  if (document.fonts && window.ScrollTrigger) document.fonts.ready.then(() => ScrollTrigger.refresh());
+})();
+</script>
+</body>
+</html>

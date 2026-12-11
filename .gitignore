@@ -1,0 +1,24 @@
+# Seuls la page et les fichiers qu'elle affiche partent sur GitHub Pages ; aperçus, captures et brouillons restent ici.
+/*
+!/.gitignore
+!/.nojekyll
+!/index.html
+!/assets/
+/assets/*
+!/assets/logo-heshima-rdc-bordeaux.svg
+!/assets/pilier-01-fabriquer-entiere.svg
+!/assets/pilier-02-ateliers-entiere.svg
+!/assets/pilier-03-plaidoyer-entiere.svg
+!/assets/pilier-04-briser-le-silence-entiere.svg
+!/assets/partenaires/
+/assets/partenaires/*
+!/assets/partenaires/logoipsum-1-symbole.svg
+!/assets/partenaires/logoipsum-2-symbole.svg
+!/assets/partenaires/logoipsum-3-symbole.svg
+!/assets/partenaires/logoipsum-4-symbole.svg
+!/assets/temoignages/
+/assets/temoignages/*
+!/assets/temoignages/temoin-esther-fictif.png
+!/assets/temoignages/temoin-grace-fictif.png
+!/assets/temoignages/temoin-nadege-fictif.png
+.DS_Store
