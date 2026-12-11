@@ -541,6 +541,10 @@ a{color:inherit;text-decoration:none}
 .news__status{min-height:1.6em;margin:10px 0 0;color:var(--tidal)}
 .footer__contact a{display:block;width:fit-content}
 .footer__contact a:hover{color:var(--tidal)}
+/* Instagram en logo, plus en texte (demande d'Ilian du 11/12) : 28 px dans une zone de clic de 44 px,
+   le dessin aligné sur le bord gauche de l'adresse e-mail en dessous */
+.footer__contact .footer__insta{display:grid;place-items:center;width:44px;height:44px;margin:0 0 4px -8px;border-radius:12px;transition:color var(--t-quick) var(--ease)}
+.footer__insta svg{display:block;width:28px;height:28px}
 .footer__end{justify-self:end;text-align:right}
 .footer__sign{margin:0 0 6px;font-weight:800;font-size:13px;letter-spacing:.12em;color:var(--tidal)}
 .footer p{margin:0}
@@ -1123,7 +1127,9 @@ a{color:inherit;text-decoration:none}
         <p class="news__status" role="status" data-news-status></p>
       </form>
       <div class="footer__contact">
-        <a href="https://www.instagram.com/heshima.initiative.drc/" target="_blank" rel="noopener">@heshima.initiative.drc</a>
+        <a class="footer__insta" href="https://www.instagram.com/heshima.initiative.drc/" target="_blank" rel="noopener" aria-label="Instagram de Heshima Initiative (nouvel onglet)">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2" y="2" width="20" height="20" rx="5.6" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.6" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.6" cy="6.4" r="1.35" fill="currentColor"/></svg>
+        </a>
         <a href="mailto:contact.heshimainitiative@gmail.com">contact.heshimainitiative@gmail.com</a>
         <p>FR · EN · DE</p>
       </div>
